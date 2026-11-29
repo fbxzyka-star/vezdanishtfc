@@ -13,10 +13,6 @@
       "goals": 4
     },
     {
-      "name": "Mohamed Marcelin Saoro Haba",
-      "goals": 2
-    },
-    {
       "name": "Ali Tahirovic",
       "goals": 2
     },
@@ -25,11 +21,15 @@
       "goals": 2
     },
     {
-      "name": "Omar Zyka",
+      "name": "Keenan Wilssens",
       "goals": 2
     },
-     {
-      "name": "Keenan Wilssens",
+    {
+      "name": "Mohamed Marcelin Saoro Haba",
+      "goals": 2
+    },
+    {
+      "name": "Omar Zyka",
       "goals": 2
     },
     {
@@ -37,6 +37,6 @@
       "goals": 1
     }
   ],
-  "totalGoals": 29,
-  "updatedAt": "2026-11-27T22:20:34+00:00"
+  "totalGoals": 30,
+  "updatedAt": "2026-11-29T12:43:13+00:00"
 }
