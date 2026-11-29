@@ -2,8 +2,8 @@ name: Update goal scorers
 
 on:
   schedule:
-    # Every hour: download the club's OneDrive Excel and update data/scorers.json if it changed.
-    - cron: "23 * * * *"
+    # Every 30 minutes: download the club's OneDrive Excel and update data/scorers.json if it changed.
+    - cron: "8,38 * * * *"
   workflow_dispatch:
 
 permissions:
