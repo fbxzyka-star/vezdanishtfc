@@ -1075,7 +1075,9 @@
         Promise.all([
             fetch('data/news.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { articles: [] }),
         ]).then(([news]) => {
-            const list = (news.articles || []).slice(0, 1);
+            // home page: the latest match report (previews are listed under "More news" on the report page)
+            const all = news.articles || [];
+            const list = [all.find(x => x.kind !== 'preview') || all[0]].filter(Boolean);
             if (!list.length) return;
             const tag = a => `<span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">${a.kind === 'preview' ? 'Match preview' : 'Match report'}</span>`;
             const kickOff = a => new Date(a.kickOff || a.date).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' });
