@@ -202,6 +202,24 @@ def check(article, facts):
     return None
 
 
+def ping(key, model):
+    """Smallest possible request: checks that the key, model and billing work (a few tokens)."""
+    body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the single word OK."}]}],
+            "generationConfig": {"maxOutputTokens": 16, "temperature": 0}}
+    req = urllib.request.Request(API.format(model=model), data=json.dumps(body).encode(),
+                                 headers={"content-type": "application/json", "x-goog-api-key": key}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            out = json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        print(f"PING {model}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}")
+        return False
+    usage = out.get("usageMetadata", {})
+    text = "".join(p.get("text", "") for p in out.get("candidates", [{}])[0].get("content", {}).get("parts", []))
+    print(f"PING {model}: OK, reply={text.strip()!r}, tokens in={usage.get('promptTokenCount')} out={usage.get('candidatesTokenCount')} total={usage.get('totalTokenCount')}")
+    return True
+
+
 def main():
     dry = "--dry-run" in sys.argv
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -209,6 +227,10 @@ def main():
     if not key and not dry:
         print("GEMINI_API_KEY is not set; skipping news.")
         return
+
+    if "--ping" in sys.argv:
+        ok = ping(key, model) or ping(key, FALLBACK_MODEL)
+        sys.exit(0 if ok else 1)
 
     data = load(MATCHES, None)
     if not data:

@@ -428,6 +428,27 @@
         </div>
     </section>
 
+    <!-- Full match report reader (filled by the news script) -->
+    <div id="report-reader" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto px-3 py-6 sm:p-10" role="dialog" aria-modal="true" aria-labelledby="report-title">
+        <article class="relative max-w-3xl mx-auto bg-brand-card border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+            <button type="button" data-close aria-label="Close report"
+                    class="absolute right-3 top-3 z-10 w-11 h-11 rounded-full bg-black/70 border border-white/20 text-white text-lg hover:bg-brand-red transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="report-visual" class="relative h-56 sm:h-80"></div>
+            <div class="px-5 sm:px-10 pb-8 sm:pb-10 -mt-6 relative">
+                <span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>
+                <h2 id="report-title" class="text-white font-black text-2xl sm:text-4xl leading-tight mt-3 mb-3"></h2>
+                <div id="report-meta" class="mb-5"></div>
+                <p id="report-summary" class="text-white text-base sm:text-lg font-semibold leading-relaxed mb-5 pb-5 border-b border-white/10"></p>
+                <div id="report-body" class="text-gray-200 text-base sm:text-lg leading-relaxed"></div>
+                <button type="button" data-close class="mt-8 inline-flex items-center gap-2 bg-brand-red hover:bg-red-600 text-white font-bold uppercase text-sm tracking-wider px-6 py-3 rounded-xl transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to news
+                </button>
+            </div>
+        </article>
+    </div>
+
     <!-- QUICK MATCH STATS & RECENT FIXTURES BAR -->
     <section id="matches" class="bg-brand-charcoal py-8 border-b border-white/5">
         <div class="max-w-7xl mx-auto px-6">
@@ -1111,13 +1132,8 @@
             const tag = a => `<span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>`;
             const result = a => ({ win: 'Win', loss: 'Loss', draw: 'Draw' }[a.result] || 'Full time');
             const body = a => (a.paragraphs || []).map(p => `<p class="mb-3 last:mb-0">${esc(p)}</p>`).join('');
-            const more = (a, cls) => `<details class="group ${cls}">
-                    <summary class="cursor-pointer list-none text-brand-accent font-bold uppercase text-xs tracking-wider hover:underline">
-                        <span class="group-open:hidden">Read full report <i class="fa-solid fa-chevron-down text-[10px]"></i></span>
-                        <span class="hidden group-open:inline">Close <i class="fa-solid fa-chevron-up text-[10px]"></i></span>
-                    </summary>
-                    <div class="mt-3 text-gray-200 text-sm sm:text-base leading-relaxed">${body(a)}</div>
-                </details>`;
+            const more = (a, cls) => `<a href="#report-${esc(a.matchId)}" class="inline-flex items-center gap-1.5 text-brand-accent font-bold uppercase text-xs tracking-wider hover:underline ${cls}">
+                    Read full report <i class="fa-solid fa-arrow-right text-[10px]"></i></a>`;
             const meta = a => `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-400 text-xs sm:text-sm">
                     <span><i class="fa-regular fa-clock text-brand-red mr-1.5"></i>${esc(timeAgo(a.createdAt || a.date))}</span>
                     <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span>
@@ -1130,20 +1146,20 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
                     <div class="relative p-5 sm:p-8 w-full">
                         ${tag(f)}
-                        <h3 class="text-white font-black text-2xl sm:text-4xl leading-tight mt-3 mb-2">${esc(f.title)}</h3>
+                        <h3 class="text-white font-black text-2xl sm:text-4xl leading-tight mt-3 mb-2"><a href="#report-${esc(f.matchId)}" class="hover:underline decoration-brand-red">${esc(f.title)}</a></h3>
                         <p class="text-gray-200 text-sm sm:text-base mb-3 max-w-3xl">${esc(f.summary)}</p>
                         ${meta(f)}
                     </div>
                 </div>
-                ${more(f, 'px-5 sm:px-8 py-4 border-t border-white/10')}
+                <div class="px-5 sm:px-8 py-4 border-t border-white/10">${more(f, '')}</div>
             </article>`;
             document.getElementById('news-list').innerHTML = rest.map(a => `<article class="rounded-2xl overflow-hidden border border-white/10 bg-brand-card flex flex-col">
                     <div class="relative h-44">${newsVisual(a, false)}<div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>
                         <span class="absolute left-4 top-4">${tag(a)}</span></div>
                     <div class="p-5 flex flex-col flex-1">
-                        <h3 class="text-white font-black text-lg sm:text-xl leading-snug mb-2">${esc(a.title)}</h3>
+                        <h3 class="text-white font-black text-lg sm:text-xl leading-snug mb-2"><a href="#report-${esc(a.matchId)}" class="hover:underline decoration-brand-red">${esc(a.title)}</a></h3>
                         <p class="text-gray-300 text-sm mb-3">${esc(a.summary)}</p>
-                        <div class="mt-auto">${meta(a)}${more(a, 'mt-3')}</div>
+                        <div class="mt-auto">${meta(a)}<div class="mt-3">${more(a, '')}</div></div>
                     </div>
                 </article>`).join('');
 
@@ -1168,6 +1184,38 @@
                     <span class="truncate">${esc(s.name)}</span>
                     <span class="text-right font-black ${i === 0 ? 'text-brand-red text-xl font-teko' : 'text-white'}">${s.goals}</span>
                 </li>`).join('');
+
+            // full-report reader (opens on #report-<matchId>, so a report can be shared as a link)
+            const byId = Object.fromEntries((news.articles || []).map(x => [String(x.matchId), x]));
+            const reader = document.getElementById('report-reader');
+            let lastFocus = null;
+            function openReport() {
+                const m = location.hash.match(/^#report-(.+)$/);
+                const a = m && byId[decodeURIComponent(m[1])];
+                if (!a) { closeReport(false); return; }
+                lastFocus = document.activeElement;
+                document.getElementById('report-visual').innerHTML = newsVisual(a, true) +
+                    '<div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent"></div>';
+                document.getElementById('report-meta').innerHTML = meta(a);
+                document.getElementById('report-title').textContent = a.title;
+                document.getElementById('report-summary').textContent = a.summary;
+                document.getElementById('report-body').innerHTML = body(a);
+                reader.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                reader.querySelector('[data-close]').focus();
+            }
+            function closeReport(updateHash = true) {
+                if (reader.classList.contains('hidden')) return;
+                reader.classList.add('hidden');
+                document.body.style.overflow = '';
+                if (updateHash && location.hash.startsWith('#report-'))
+                    history.pushState('', document.title, location.pathname + location.search + '#news');
+                if (lastFocus) lastFocus.focus();
+            }
+            window.addEventListener('hashchange', openReport);
+            reader.addEventListener('click', e => { if (e.target === reader || e.target.closest('[data-close]')) closeReport(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReport(); });
+            openReport();
 
             document.getElementById('news').classList.remove('hidden');
             document.querySelectorAll('.news-link').forEach(l => l.classList.remove('hidden'));
