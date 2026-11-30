@@ -588,9 +588,9 @@
       "matchesWon": 5,
       "matchesLost": 4,
       "matchesDrawn": 0,
-      "goalsFor": 48,
-      "goalsAgainst": 31,
-      "goalDifference": 17
+      "goalsFor": 49,
+      "goalsAgainst": 30,
+      "goalDifference": 19
     },
     {
       "teamId": "373694",
@@ -633,9 +633,9 @@
       "matchesWon": 3,
       "matchesLost": 6,
       "matchesDrawn": 1,
-      "goalsFor": 40,
-      "goalsAgainst": 29,
-      "goalDifference": 11
+      "goalsFor": 39,
+      "goalsAgainst": 30,
+      "goalDifference": 9
     },
     {
       "teamId": "372363",
@@ -715,8 +715,8 @@
         "clubId": "9618",
         "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg"
       },
-      "homeGoals": 5,
-      "awayGoals": 3
+      "homeGoals": 6,
+      "awayGoals": 2
     },
     {
       "id": "7614555",
@@ -930,5 +930,5 @@
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-11-29T11:52:31+00:00"
+  "updatedAt": "2026-11-30T13:31:33+00:00"
 }
