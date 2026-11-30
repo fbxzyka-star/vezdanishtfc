@@ -118,7 +118,7 @@ page = head + """
             if (a.kind === 'preview') document.getElementById('report-tag').textContent = 'Match preview';
             document.getElementById('report-summary').textContent = a.summary;
             document.getElementById('report-body').innerHTML = (a.paragraphs || []).map(p => `<p class="mb-4 last:mb-0">${esc(p)}</p>`).join('');
-            const gal = (a.gallery || []).slice(1);
+            const gal = (a.gallery || []).slice(a.image ? 1 : 0);   // all photos when the cover shows the crests
             if (gal.length) {
                 document.getElementById('report-gallery').classList.remove('hidden');
                 document.getElementById('report-gallery-grid').innerHTML = gal.map(g => `<figure class="m-0">

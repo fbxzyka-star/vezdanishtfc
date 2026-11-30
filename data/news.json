@@ -37,7 +37,6 @@
       "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg",
       "createdAt": "2026-11-30T17:53:02+00:00",
       "model": "gemini-4-hydrogen",
-      "image": "assets/news/7614555/2.webp",
       "gallery": [
         {
           "src": "assets/news/7614555/2.webp",
