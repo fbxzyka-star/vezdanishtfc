@@ -15,16 +15,7 @@
       "kickOff": "2026-12-04T20:30:00+01:00",
       "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg",
       "createdAt": "2026-11-30T20:08:21+00:00",
-      "model": "gemini-3.5-flash-lite",
-      "image": "assets/news/7614555/1.webp",
-      "gallery": [
-        {
-          "src": "assets/news/7614555/1.webp",
-          "caption": "Players move across the indoor court during the futsal match.",
-          "width": 1170,
-          "height": 1470
-        }
-      ]
+      "model": "gemini-3.5-flash-lite"
     },
     {
       "matchId": "7614555",
