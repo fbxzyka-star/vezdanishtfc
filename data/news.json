@@ -1,0 +1,40 @@
+{
+  "articles": [
+    {
+      "matchId": "7614555",
+      "date": "2026-11-27T21:00:00+01:00",
+      "title": "FC Vezhdanisht Rumst Secure 5-3 Win at Futsal Atlas Lions Hoboken B",
+      "summary": "FC Vezhdanisht Rumst earned a 5-3 away victory against Futsal Atlas Lions Hoboken B to make it four straight wins in 2 Prov. Antwerpen.",
+      "paragraphs": [
+        "FC Vezhdanisht Rumst enjoyed a great away trip on 27 November 2026 in 2 Prov. Antwerpen (Voetbal Vlaanderen), beating Futsal Atlas Lions Hoboken B by a 5-3 scoreline. Credit goes to our hosts for a competitive contest, while our squad proudly extended its recent run to four consecutive wins across the last five matches.",
+        "With this result, FC Vezhdanisht Rumst sit seventh in the 12-team standings on 12 points after seven matches, holding a record of four wins and three losses with 30 goals scored and 47 conceded. FT Assyriska Antwerpen currently lead the division with 25 points. Across the season so far, Maurice Kone leads our scoring chart with 10 goals, followed by Umar Bah with five and Bruce Gnana Saoro Haba with four.",
+        "We look forward to carrying this positive momentum into our next fixture on 4 December 2026, when FC Vezhdanisht Rumst welcome FT Fusion United Antwerp for a home match."
+      ],
+      "score": {
+        "club": 5,
+        "opponent": 3
+      },
+      "opponent": "Futsal Atlas Lions Hoboken B",
+      "venue": "away",
+      "result": "win",
+      "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg",
+      "createdAt": "2026-11-30T17:53:02+00:00",
+      "model": "gemini-4-hydrogen"
+    }
+  ],
+  "skipped": [
+    "7614550"
+  ],
+  "scorersBaseline": {
+    "Maurice Kone": 10,
+    "Umar Bah": 5,
+    "Bruce Gnana Saoro Haba": 4,
+    "Ali Tahirovic": 2,
+    "Jimmy Geldorp": 2,
+    "Keenan Wilssens": 2,
+    "Mohamed Marcelin Saoro Haba": 2,
+    "Omar Zyka": 2,
+    "Aurel Zyka": 1
+  },
+  "updatedAt": "2026-11-30T17:53:02+00:00"
+}
