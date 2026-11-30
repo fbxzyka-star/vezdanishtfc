@@ -21,6 +21,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -146,11 +147,25 @@ def ask_gemini(facts, key, model):
     req = urllib.request.Request(
         API.format(model=model), data=json.dumps(body).encode(),
         headers={"content-type": "application/json", "x-goog-api-key": key}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            out = json.loads(resp.read())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Gemini API error {e.code}: {e.read()[:400].decode(errors='replace')}") from None
+    # Busy or rate-limited model: wait and try again (about 7 minutes in total).
+    for wait in (30, 60, 120, 240, None):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                out = json.loads(resp.read())
+            break
+        except urllib.error.HTTPError as e:
+            detail = e.read()[:400].decode(errors="replace")
+            if e.code in (429, 500, 502, 503, 504) and wait:
+                print(f"Gemini busy ({e.code}); retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            raise RuntimeError(f"Gemini API error {e.code}: {detail}") from None
+        except (urllib.error.URLError, TimeoutError) as e:
+            if wait:
+                print(f"Network problem ({e}); retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            raise
     text = out["candidates"][0]["content"]["parts"][0]["text"]
     return json.loads(text)
 
