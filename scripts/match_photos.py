@@ -28,7 +28,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "assets" / "news"
 DRIVE = "https://www.googleapis.com/drive/v3/files"
-DEFAULT_FOLDER = "1ejtOQzel4tbn52PKtfCXMt-1bxrJm_z4"
+DEFAULT_FOLDER = "1ejtOQzeI4tbn52PKtfCXMt-1bxrJm_z4"
 ARCHIVE_NAME = "archive"
 FOLDER_MIME = "application/vnd.google-apps.folder"
 
