@@ -1,6 +1,32 @@
 {
   "articles": [
     {
+      "kind": "preview",
+      "matchId": "p7614562",
+      "date": "2026-12-04T20:30:00+01:00",
+      "title": "FC Vezhdanisht Rumst Ready for FT Fusion United Antwerp",
+      "summary": "FC Vezhdanisht Rumst plays a home match in 2 Prov. Antwerpen against FT Fusion United Antwerp on Friday 04 December 2026 at 20:30.",
+      "paragraphs": [
+        "FC Vezhdanisht Rumst is ready to welcome FT Fusion United Antwerp for an exciting futsal fixture in 2 Prov. Antwerpen. The match takes place on Friday 04 December 2026 with kick-off scheduled for 20:30 at Sporthal Uitgedekt Schoor in Rumst. Our team comes into this home game in strong form, carrying a four-match winning streak and a flawless home record of three wins from three matches. In the league standings, FC Vezhdanisht Rumst currently sits in seventh place with 12 points from 7 matches, having scored 30 goals so far this season led by top scorers Maurice Kone with 10 goals, Umar Bah with 5 goals, and Bruce Gnana Saoro Haba with 4 goals.",
+        "Our esteemed opponents, FT Fusion United Antwerp, occupy the fifth position in the 12-team league with 15 points after 9 matches, boasting 49 goals for and 30 against. We look forward to a sporting and challenging encounter against a very capable opponent. We warmly invite all our loyal fans and supporters to come down to the hall, get behind the team, and cheer us on to another great performance."
+      ],
+      "opponent": "FT Fusion United Antwerp",
+      "venue": "home",
+      "kickOff": "2026-12-04T20:30:00+01:00",
+      "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg",
+      "createdAt": "2026-11-30T20:08:21+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "image": "assets/news/7614555/1.webp",
+      "gallery": [
+        {
+          "src": "assets/news/7614555/1.webp",
+          "caption": "Players move across the indoor court during the futsal match.",
+          "width": 1170,
+          "height": 1470
+        }
+      ]
+    },
+    {
       "matchId": "7614555",
       "date": "2026-11-27T21:00:00+01:00",
       "title": "FC Vezhdanisht Rumst Secure 5-3 Win at Futsal Atlas Lions Hoboken B",
@@ -19,7 +45,28 @@
       "result": "win",
       "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg",
       "createdAt": "2026-11-30T17:53:02+00:00",
-      "model": "gemini-4-hydrogen"
+      "model": "gemini-4-hydrogen",
+      "image": "assets/news/7614555/2.webp",
+      "gallery": [
+        {
+          "src": "assets/news/7614555/2.webp",
+          "caption": "A player in red and black controls the ball past an opponent.",
+          "width": 1170,
+          "height": 1477
+        },
+        {
+          "src": "assets/news/7614555/1.webp",
+          "caption": "Players move across the indoor court during the futsal match.",
+          "width": 1170,
+          "height": 1470
+        },
+        {
+          "src": "assets/news/7614555/3.webp",
+          "caption": "A player in a striped jersey jogs across the futsal court.",
+          "width": 1170,
+          "height": 1487
+        }
+      ]
     }
   ],
   "skipped": [
@@ -36,5 +83,10 @@
     "Omar Zyka": 2,
     "Aurel Zyka": 1
   },
-  "updatedAt": "2026-11-30T17:53:02+00:00"
+  "updatedAt": "2026-11-30T20:11:41+00:00",
+  "usedPhotos": [
+    "1pfXid8zBWs_I_tP4qgYJ9FACJozXeb7N",
+    "1jXl-wwga3oYoE44ZGynOfvlhX7x09MhU",
+    "1jxmf84oUTXk_IkB7NbZSeXvgM8xuZKtL"
+  ]
 }
