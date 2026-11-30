@@ -44,7 +44,7 @@ MAX_TRIES = 5                             # per model
 BASE_WAIT = 20                            # seconds before the 2nd try, growing x1.5 each time
 RETRY_CODES = {429, 500, 502, 503, 504}
 MAX_ARTICLES_PER_MONTH = 8                # cost guard: never more reports than this in a calendar month
-MAX_OUTPUT_TOKENS = 1024                  # cost guard: caps the length (and price) of every reply
+MAX_OUTPUT_TOKENS = 4096                  # cost guard: caps every reply (thinking models count their reasoning here too)
 
 
 def load(path, default):
@@ -224,6 +224,10 @@ PHOTO_SCHEMA_EXTRA = {
 }
 
 
+class Truncated(Exception):
+    """The model used its whole output budget (e.g. on thinking) without a usable answer."""
+
+
 def with_photos(text, schema, photos):
     """Add the photo instructions and fields when there are photos."""
     if not photos:
@@ -260,7 +264,11 @@ def gemini_json(key, model, text, schema, photos=None):
             headers={"content-type": "application/json", "x-goog-api-key": key}, method="POST")
         with urllib.request.urlopen(req, timeout=120) as resp:
             out = json.loads(resp.read())
-        return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
+        cand = (out.get("candidates") or [{}])[0]
+        text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought"))
+        if not text.strip() or cand.get("finishReason") == "MAX_TOKENS":
+            raise Truncated(f"empty or cut-off reply (finishReason={cand.get('finishReason')})")
+        return json.loads(text)
 
     # Free tier: a busy model answers 503 (overloaded) or 429 (rate limit).
     # Try the main model up to MAX_TRIES times with exponential backoff
@@ -273,6 +281,10 @@ def gemini_json(key, model, text, schema, photos=None):
                 article = call(name)
                 article["_model"] = name
                 return article
+            except Truncated as e:
+                last = f"{name}: {e}"
+                print(f"{name}: {e}; switching model")
+                break                                      # retrying the same model would cut off again
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300].decode(errors="replace")
                 last = f"{name}: HTTP {e.code} {detail}"
@@ -284,7 +296,7 @@ def gemini_json(key, model, text, schema, photos=None):
                 wait = BASE_WAIT * (1.5 ** (attempt - 1)) + random.uniform(0, 5)
                 print(f"{name} attempt {attempt}/{MAX_TRIES} failed ({last[:80]}); retrying in {wait:.0f}s")
                 time.sleep(wait)
-        print(f"{name} failed after {MAX_TRIES} attempts; " + ("switching to fallback" if name != FALLBACK_MODEL else "giving up"))
+        print(f"{name} gave no usable answer; " + ("switching to fallback" if name != FALLBACK_MODEL else "giving up"))
     raise RuntimeError(f"Gemini did not answer: {last}")
 
 
