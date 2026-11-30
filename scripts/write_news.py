@@ -267,18 +267,13 @@ def main():
         return
 
     if "--photos-check" in sys.argv:
-        # Lists the Drive folder only: no download, no Gemini, no cost.
-        print("GDRIVE_API_KEY set:", bool(os.environ.get("GDRIVE_API_KEY", "").strip()))
-        print("GDRIVE_FOLDER_ID set:", bool(photo_lib.folder_id()))
+        # Lists the Drive folder only: no download, no changes, no Gemini, no cost.
         if not photo_lib.configured():
-            sys.exit("Drive is not configured yet (need secret GDRIVE_API_KEY and variable GDRIVE_FOLDER_ID).")
+            sys.exit("GOOGLE_DRIVE_CREDENTIALS is not set.")
         try:
-            files = photo_lib.list_new_photos("2000-01-01T00:00:00+00:00", set())
+            photo_lib.check()
         except urllib.error.HTTPError as e:
-            sys.exit(f"Drive error {e.code}: {e.read()[:300].decode(errors='replace')}")
-        print(f"Drive folder OK: {len(files)} image(s) visible (showing up to {photo_lib.MAX_PHOTOS})")
-        for f in files:
-            print(f"  - {f['name']} ({f['mimeType']}, uploaded {f['createdTime']})")
+            sys.exit(f"Drive error {e.code}: {e.read()[:400].decode(errors='replace')}")
         return
 
     if "--ping" in sys.argv:
@@ -330,7 +325,7 @@ def main():
         photos = []
         if photo_lib.configured():
             try:
-                files = photo_lib.list_new_photos(match["start"], set(news.get("usedPhotos", [])))
+                files = photo_lib.list_new_photos(set(news.get("usedPhotos", [])))
                 print(f"{len(files)} new photo(s) in the Drive folder")
                 photos = photo_lib.fetch_and_prepare(match["id"], files) if files else []
             except Exception as e:          # photos are a bonus: never block the report
@@ -361,6 +356,11 @@ def main():
             **photo_fields(article, photos),
         })
         news["usedPhotos"] = (news.get("usedPhotos", []) + [p["id"] for p in photos])[-500:]
+        if photos:
+            try:
+                photo_lib.archive([p["id"] for p in photos])
+            except Exception as e:          # the report is written; archiving can be retried by hand
+                print(f"Archiving photos failed: {e}")
         print(f"Wrote report: {article['title']}")
 
     if dry:

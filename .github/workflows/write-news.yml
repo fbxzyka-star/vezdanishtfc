@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install image tools (for match photos)
-        run: pip install --quiet pillow pillow-heif
+        run: pip install --quiet pillow pillow-heif google-auth requests
 
       - name: Refresh scores and scorers first
         run: |
@@ -46,7 +46,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
+          GOOGLE_DRIVE_CREDENTIALS: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
           GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
         run: python scripts/write_news.py ${{ inputs.ping && '--ping' || '' }} ${{ inputs.photos_check && '--photos-check' || '' }}
 
