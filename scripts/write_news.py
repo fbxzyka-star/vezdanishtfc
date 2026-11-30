@@ -27,6 +27,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import match_photos as photo_lib
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MATCHES = ROOT / "data" / "matches.json"
 SCORERS = ROOT / "data" / "scorers.json"
@@ -130,6 +132,16 @@ Facts (JSON):
 {facts}
 """
 
+PHOTO_PROMPT = """
+{n} match photo(s) are attached, numbered 0 to {last} in the order given.
+- coverIndex: the number of the best photo for the top of the article: sharp, well lit,
+  clearly futsal/football, ideally action or celebration; avoid blurry shots and photos
+  where faces are cut off.
+- captions: exactly {n} short captions (max 80 characters each), one per photo in the same
+  order. Describe only what is visible. No names, no score unless it is visible, no guesses.
+- Do not mention the photos in the article text.
+"""
+
 SCHEMA = {
     "type": "OBJECT",
     "properties": {
@@ -139,17 +151,29 @@ SCHEMA = {
     },
     "required": ["title", "summary", "paragraphs"],
 }
+PHOTO_SCHEMA_EXTRA = {
+    "coverIndex": {"type": "INTEGER", "description": "Index of the best photo for the cover"},
+    "captions": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "One caption per photo"},
+}
 
 
-def ask_gemini(facts, key, model):
+def ask_gemini(facts, key, model, photos=None):
+    photos = photos or []
+    text = PROMPT.format(club=CLUB, ours=facts["score"]["club"], theirs=facts["score"]["opponent"],
+                         facts=json.dumps(facts, ensure_ascii=False, indent=2))
+    schema = SCHEMA
+    parts = []
+    if photos:
+        text += PHOTO_PROMPT.format(n=len(photos), last=len(photos) - 1)
+        schema = {**SCHEMA, "properties": {**SCHEMA["properties"], **PHOTO_SCHEMA_EXTRA},
+                  "required": SCHEMA["required"] + ["coverIndex", "captions"]}
+        parts = [{"inlineData": {"mimeType": "image/jpeg", "data": p["ai"]}} for p in photos]
     body = {
-        "contents": [{"role": "user", "parts": [{"text": PROMPT.format(
-            club=CLUB, ours=facts["score"]["club"], theirs=facts["score"]["opponent"],
-            facts=json.dumps(facts, ensure_ascii=False, indent=2))}]}],
+        "contents": [{"role": "user", "parts": [{"text": text}] + parts}],
         "generationConfig": {
             "temperature": 0.7,
             "responseMimeType": "application/json",
-            "responseSchema": SCHEMA,
+            "responseSchema": schema,
             "maxOutputTokens": MAX_OUTPUT_TOKENS,
         },
     }
@@ -187,6 +211,20 @@ def ask_gemini(facts, key, model):
                 time.sleep(wait)
         print(f"{name} failed after {MAX_TRIES} attempts; " + ("switching to fallback" if name != FALLBACK_MODEL else "giving up"))
     raise RuntimeError(f"Gemini did not answer: {last}")
+
+
+def photo_fields(article, photos):
+    """Cover first, then the rest, each with Gemini's caption."""
+    if not photos:
+        return {}
+    caps = list(article.get("captions") or [])
+    caps = (caps + [""] * len(photos))[:len(photos)]
+    cover = article.get("coverIndex")
+    cover = cover if isinstance(cover, int) and 0 <= cover < len(photos) else 0
+    order = [cover] + [i for i in range(len(photos)) if i != cover]
+    gallery = [{"src": photos[i]["src"], "caption": caps[i].strip()[:120],
+                "width": photos[i]["width"], "height": photos[i]["height"]} for i in order]
+    return {"image": gallery[0]["src"], "gallery": gallery}
 
 
 def check(article, facts):
@@ -274,9 +312,18 @@ def main():
         if dry:
             print(json.dumps(facts, ensure_ascii=False, indent=2))
             continue
+        photos = []
+        if photo_lib.configured():
+            try:
+                files = photo_lib.list_new_photos(match["start"], set(news.get("usedPhotos", [])))
+                print(f"{len(files)} new photo(s) in the Drive folder")
+                photos = photo_lib.fetch_and_prepare(match["id"], files) if files else []
+            except Exception as e:          # photos are a bonus: never block the report
+                print(f"Photos skipped: {e}")
+                photos = []
         article = problem = None
         for attempt in range(2):
-            article = ask_gemini(facts, key, model)
+            article = ask_gemini(facts, key, model, photos)
             problem = check(article, facts)
             if not problem:
                 break
@@ -296,7 +343,9 @@ def main():
             "opponentLogo": (match["away"] if match["isHome"] else match["home"]).get("logo"),
             "createdAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "model": article.get("_model", model),
+            **photo_fields(article, photos),
         })
+        news["usedPhotos"] = (news.get("usedPhotos", []) + [p["id"] for p in photos])[-500:]
         print(f"Wrote report: {article['title']}")
 
     if dry:

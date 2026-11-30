@@ -30,6 +30,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install image tools (for match photos)
+        run: pip install --quiet pillow pillow-heif
+
       - name: Refresh scores and scorers first
         run: |
           python scripts/fetch_scores.py || echo "Scores refresh failed; using the data in the repository."
@@ -39,17 +42,20 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
+          GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
         run: python scripts/write_news.py ${{ inputs.ping && '--ping' || '' }}
 
       - name: Commit if data changed
         run: |
-          if git diff --quiet -- data/; then
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard assets/news)" ]; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add data/news.json data/matches.json data/scorers.json
+          [ -d assets/news ] && git add assets/news
           git commit -m "Add match news"
           for i in 1 2 3; do git pull --rebase --quiet && git push && exit 0; sleep 5; done
           exit 1

@@ -435,13 +435,17 @@
                     class="absolute right-3 top-3 z-10 w-11 h-11 rounded-full bg-black/70 border border-white/20 text-white text-lg hover:bg-brand-red transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <div id="report-visual" class="relative h-56 sm:h-80"></div>
+            <div id="report-visual" class="relative h-56 sm:h-96"></div>
             <div class="px-5 sm:px-10 pb-8 sm:pb-10 -mt-6 relative">
                 <span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>
                 <h2 id="report-title" class="text-white font-black text-2xl sm:text-4xl leading-tight mt-3 mb-3"></h2>
                 <div id="report-meta" class="mb-5"></div>
                 <p id="report-summary" class="text-white text-base sm:text-lg font-semibold leading-relaxed mb-5 pb-5 border-b border-white/10"></p>
                 <div id="report-body" class="text-gray-200 text-base sm:text-lg leading-relaxed"></div>
+                <div id="report-gallery" class="hidden mt-8">
+                    <h3 class="text-white font-teko text-3xl font-black uppercase tracking-wide mb-3">Match photos</h3>
+                    <div id="report-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
                 <button type="button" data-close class="mt-8 inline-flex items-center gap-2 bg-brand-red hover:bg-red-600 text-white font-bold uppercase text-sm tracking-wider px-6 py-3 rounded-xl transition">
                     <i class="fa-solid fa-arrow-left"></i> Back to news
                 </button>
@@ -1109,7 +1113,7 @@
         }
         // Visual for an article: its photo if it has one, otherwise a match card (crests + score on club stripes)
         function newsVisual(a, big) {
-            if (a.image) return `<img src="${esc(a.image)}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy">`;
+            if (a.image) return `<img src="${esc(a.image)}" alt="${esc((a.gallery && a.gallery[0] && a.gallery[0].caption) || '')}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">`;
             const crest = (src, cls) => `<span class="${big ? 'w-20 h-20 sm:w-28 sm:h-28' : 'w-14 h-14'} rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ${cls}">${src ? `<img src="${esc(src)}" alt="" class="w-full h-full object-contain rounded-full" loading="lazy">` : ''}</span>`;
             const home = a.venue === 'home';
             const us = crest('assets/logo.png', 'ring-4 ring-brand-red');
@@ -1200,6 +1204,18 @@
                 document.getElementById('report-title').textContent = a.title;
                 document.getElementById('report-summary').textContent = a.summary;
                 document.getElementById('report-body').innerHTML = body(a);
+                const gal = (a.gallery || []).slice(1);      // the cover is already shown at the top
+                document.getElementById('report-gallery').classList.toggle('hidden', !gal.length);
+                document.getElementById('report-gallery-grid').innerHTML = gal.map(g => `
+                    <figure class="m-0">
+                        <a href="${esc(g.src)}" target="_blank" rel="noopener" class="block rounded-xl overflow-hidden border border-white/10 hover:border-brand-red transition">
+                            <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" class="w-full aspect-[4/3] object-cover">
+                        </a>
+                        ${g.caption ? `<figcaption class="text-gray-400 text-xs sm:text-sm mt-1.5 leading-snug">${esc(g.caption)}</figcaption>` : ''}
+                    </figure>`).join('');
+                const cap = a.image && a.gallery && a.gallery[0] && a.gallery[0].caption;
+                if (cap) document.getElementById('report-visual').insertAdjacentHTML('beforeend',
+                    `<p class="absolute right-4 sm:right-6 bottom-8 sm:bottom-10 max-w-[60%] text-right text-gray-200 text-xs sm:text-sm italic drop-shadow-[0_1px_4px_rgba(0,0,0,.9)]">${esc(cap)}</p>`);
                 reader.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
                 reader.querySelector('[data-close]').focus();
