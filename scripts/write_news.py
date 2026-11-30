@@ -41,6 +41,8 @@ FALLBACK_MODEL = "gemini-3.5-flash-lite"   # used when the main model stays busy
 MAX_TRIES = 5                             # per model
 BASE_WAIT = 20                            # seconds before the 2nd try, growing x1.5 each time
 RETRY_CODES = {429, 500, 502, 503, 504}
+MAX_ARTICLES_PER_MONTH = 8                # cost guard: never more reports than this in a calendar month
+MAX_OUTPUT_TOKENS = 1024                  # cost guard: caps the length (and price) of every reply
 
 
 def load(path, default):
@@ -148,6 +150,7 @@ def ask_gemini(facts, key, model):
             "temperature": 0.7,
             "responseMimeType": "application/json",
             "responseSchema": SCHEMA,
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
         },
     }
     data = json.dumps(body).encode()
@@ -227,6 +230,12 @@ def main():
         if baseline is None and not dry:          # first run: remember today's totals
             news["scorersBaseline"] = scorers_now
             NEWS.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
+
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    this_month = sum(1 for a in news["articles"] if a.get("createdAt", "").startswith(month))
+    if this_month >= MAX_ARTICLES_PER_MONTH and not dry:
+        print(f"Monthly limit reached ({this_month} reports in {month}); skipping.")
         return
 
     # Only the latest result gets a report: the standings and the next match in the
