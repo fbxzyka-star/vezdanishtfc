@@ -154,6 +154,14 @@ def archive(file_ids):
 
 def check():
     """For --photos-check: can we read the folder? No downloads, no changes."""
+    raw = os.environ.get("GDRIVE_FOLDER_ID", "")
+    print(f"GDRIVE_FOLDER_ID variable: {'set (' + str(len(raw)) + ' chars)' if raw.strip() else 'not set, using the default'}")
+    print(f"Folder id used: {folder_id()!r}")
+    try:
+        meta = json.loads(_call(f"{DRIVE}/{folder_id()}?fields=id,name,mimeType&supportsAllDrives=true"))
+        print(f"Folder found: name={meta.get('name')!r}, type={meta.get('mimeType')}")
+    except urllib.error.HTTPError as e:
+        print(f"Folder lookup: HTTP {e.code} (the service account cannot see this folder id)")
     files = _list(f"'{folder_id()}' in parents and trashed = false and mimeType contains 'image/'")
     arch = archive_folder(create=False)
     print(f"Drive folder OK ({folder_id()}): {len(files)} photo(s) waiting to be used")
