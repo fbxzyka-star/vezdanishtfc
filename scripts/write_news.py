@@ -9,7 +9,7 @@ in the season totals since the previous report.
 Writes data/news.json, which index.html shows in the "Latest News" section.
 
 Needs the repository secret GEMINI_API_KEY. Optional repository variable GEMINI_MODEL
-(default: gemini-4-hydrogen). Without a key it does nothing and exits cleanly.
+(default: gemini-4-hydrogen; falls back to gemini-3.5-flash-lite when busy). Without a key it does nothing and exits cleanly.
 
     python scripts/write_news.py            # write reports for new results
     python scripts/write_news.py --dry-run  # print what would be sent, call nothing
@@ -19,6 +19,7 @@ Standard library only.
 import json
 import os
 import pathlib
+import random
 import re
 import sys
 import time
@@ -35,6 +36,11 @@ CLUB = "FC Vezhdanisht Rumst"
 MAX_AGE_DAYS = 14          # only write about results from the last two weeks
 KEEP_ARTICLES = 30
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+DEFAULT_MODEL = "gemini-4-hydrogen"
+FALLBACK_MODEL = "gemini-3.5-flash-lite"   # used when the main model stays busy
+MAX_TRIES = 5                             # per model
+BASE_WAIT = 20                            # seconds before the 2nd try, growing x1.5 each time
+RETRY_CODES = {429, 500, 502, 503, 504}
 
 
 def load(path, default):
@@ -144,30 +150,40 @@ def ask_gemini(facts, key, model):
             "responseSchema": SCHEMA,
         },
     }
-    req = urllib.request.Request(
-        API.format(model=model), data=json.dumps(body).encode(),
-        headers={"content-type": "application/json", "x-goog-api-key": key}, method="POST")
-    # Busy or rate-limited model: wait and try again (about 7 minutes in total).
-    for wait in (30, 60, 120, 240, None):
-        try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                out = json.loads(resp.read())
-            break
-        except urllib.error.HTTPError as e:
-            detail = e.read()[:400].decode(errors="replace")
-            if e.code in (429, 500, 502, 503, 504) and wait:
-                print(f"Gemini busy ({e.code}); retrying in {wait}s")
+    data = json.dumps(body).encode()
+
+    def call(name):
+        req = urllib.request.Request(
+            API.format(model=name), data=data,
+            headers={"content-type": "application/json", "x-goog-api-key": key}, method="POST")
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            out = json.loads(resp.read())
+        return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
+
+    # Free tier: a busy model answers 503 (overloaded) or 429 (rate limit).
+    # Try the main model up to MAX_TRIES times with exponential backoff
+    # (20 s, 30 s, 45 s, 67 s ... plus a little jitter), then switch to the
+    # fallback model, retried the same way, so the report still gets written.
+    last = None
+    for name in dict.fromkeys([model, FALLBACK_MODEL]):   # no duplicate if they are the same
+        for attempt in range(1, MAX_TRIES + 1):
+            try:
+                article = call(name)
+                article["_model"] = name
+                return article
+            except urllib.error.HTTPError as e:
+                detail = e.read()[:300].decode(errors="replace")
+                last = f"{name}: HTTP {e.code} {detail}"
+                if e.code not in RETRY_CODES:
+                    break                                  # e.g. 400/404: this model will not work, try the fallback
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as e:
+                last = f"{name}: {e}"
+            if attempt < MAX_TRIES:
+                wait = BASE_WAIT * (1.5 ** (attempt - 1)) + random.uniform(0, 5)
+                print(f"{name} attempt {attempt}/{MAX_TRIES} failed ({last[:80]}); retrying in {wait:.0f}s")
                 time.sleep(wait)
-                continue
-            raise RuntimeError(f"Gemini API error {e.code}: {detail}") from None
-        except (urllib.error.URLError, TimeoutError) as e:
-            if wait:
-                print(f"Network problem ({e}); retrying in {wait}s")
-                time.sleep(wait)
-                continue
-            raise
-    text = out["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+        print(f"{name} failed after {MAX_TRIES} attempts; " + ("switching to fallback" if name != FALLBACK_MODEL else "giving up"))
+    raise RuntimeError(f"Gemini did not answer: {last}")
 
 
 def check(article, facts):
@@ -186,7 +202,7 @@ def check(article, facts):
 def main():
     dry = "--dry-run" in sys.argv
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
+    model = os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
     if not key and not dry:
         print("GEMINI_API_KEY is not set; skipping news.")
         return
@@ -248,7 +264,7 @@ def main():
             "result": facts["result"],
             "opponentLogo": (match["away"] if match["isHome"] else match["home"]).get("logo"),
             "createdAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-            "model": model,
+            "model": article.get("_model", model),
         })
         print(f"Wrote report: {article['title']}")
 
