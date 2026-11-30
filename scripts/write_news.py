@@ -9,7 +9,7 @@ in the season totals since the previous report.
 Writes data/news.json, which index.html shows in the "Latest News" section.
 
 Needs the repository secret GEMINI_API_KEY. Optional repository variable GEMINI_MODEL
-(default: gemini-flash-latest). Without a key it does nothing and exits cleanly.
+(default: gemini-4-hydrogen). Without a key it does nothing and exits cleanly.
 
     python scripts/write_news.py            # write reports for new results
     python scripts/write_news.py --dry-run  # print what would be sent, call nothing
@@ -171,7 +171,7 @@ def check(article, facts):
 def main():
     dry = "--dry-run" in sys.argv
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-flash-latest"
+    model = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
     if not key and not dry:
         print("GEMINI_API_KEY is not set; skipping news.")
         return
