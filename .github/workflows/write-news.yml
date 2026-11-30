@@ -12,6 +12,10 @@ on:
         description: "Only test the connection to Gemini (one tiny request, no article)"
         type: boolean
         default: false
+      photos_check:
+        description: "Only check that the Google Drive photo folder can be read (no Gemini, no cost)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,7 +48,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
           GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
-        run: python scripts/write_news.py ${{ inputs.ping && '--ping' || '' }}
+        run: python scripts/write_news.py ${{ inputs.ping && '--ping' || '' }} ${{ inputs.photos_check && '--photos-check' || '' }}
 
       - name: Commit if data changed
         run: |

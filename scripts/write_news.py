@@ -262,8 +262,23 @@ def main():
     dry = "--dry-run" in sys.argv
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     model = os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
-    if not key and not dry:
+    if not key and not dry and "--photos-check" not in sys.argv:
         print("GEMINI_API_KEY is not set; skipping news.")
+        return
+
+    if "--photos-check" in sys.argv:
+        # Lists the Drive folder only: no download, no Gemini, no cost.
+        print("GDRIVE_API_KEY set:", bool(os.environ.get("GDRIVE_API_KEY", "").strip()))
+        print("GDRIVE_FOLDER_ID set:", bool(photo_lib.folder_id()))
+        if not photo_lib.configured():
+            sys.exit("Drive is not configured yet (need secret GDRIVE_API_KEY and variable GDRIVE_FOLDER_ID).")
+        try:
+            files = photo_lib.list_new_photos("2000-01-01T00:00:00+00:00", set())
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Drive error {e.code}: {e.read()[:300].decode(errors='replace')}")
+        print(f"Drive folder OK: {len(files)} image(s) visible (showing up to {photo_lib.MAX_PHOTOS})")
+        for f in files:
+            print(f"  - {f['name']} ({f['mimeType']}, uploaded {f['createdTime']})")
         return
 
     if "--ping" in sys.argv:
