@@ -46,7 +46,7 @@ page = head + """
             <div id="report-visual" class="relative h-64 sm:h-[26rem] rounded-2xl overflow-hidden border border-white/10 bg-brand-card"></div>
             <p id="report-cover-caption" class="hidden text-gray-400 text-xs sm:text-sm italic mt-2"></p>
             <div class="mt-6">
-                <span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>
+                <span id="report-tag" class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>
                 <h1 id="report-title" class="text-white font-black text-3xl sm:text-5xl leading-tight mt-3 mb-3">Loading report…</h1>
                 <div id="report-meta" class="mb-6"></div>
                 <p id="report-summary" class="text-white text-lg sm:text-xl font-semibold leading-relaxed mb-6 pb-6 border-b border-white/10"></p>
@@ -88,7 +88,7 @@ page = head + """
             const crest = (src, cls) => `<span class="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ${cls}">${src ? `<img src="${esc(src)}" alt="" class="w-full h-full object-contain rounded-full">` : ''}</span>`;
             const home = a.venue === 'home';
             const us = crest('assets/logo.png', 'ring-4 ring-brand-red'), them = crest(a.opponentLogo, 'ring-4 ring-white/20');
-            const score = home ? `${a.score.club}-${a.score.opponent}` : `${a.score.opponent}-${a.score.club}`;
+            const score = !a.score ? 'VS' : home ? `${a.score.club}-${a.score.opponent}` : `${a.score.opponent}-${a.score.club}`;
             return `<div class="absolute inset-0 news-stripes"></div>
                 <div class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8">${home ? us : them}
                 <span class="font-teko font-black text-white leading-none text-6xl sm:text-8xl drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">${score}</span>${home ? them : us}</div>`;
@@ -114,7 +114,8 @@ page = head + """
             document.getElementById('report-title').textContent = a.title;
             document.getElementById('report-meta').innerHTML = `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-400 text-sm">
                 <span><i class="fa-regular fa-clock text-brand-red mr-1.5"></i>${esc(timeAgo(a.createdAt || a.date))}</span>
-                <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span></div>`;
+                <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${a.kind === 'preview' ? 'Kick-off ' + esc(new Date(a.kickOff || a.date).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' })) : result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span></div>`;
+            if (a.kind === 'preview') document.getElementById('report-tag').textContent = 'Match preview';
             document.getElementById('report-summary').textContent = a.summary;
             document.getElementById('report-body').innerHTML = (a.paragraphs || []).map(p => `<p class="mb-4 last:mb-0">${esc(p)}</p>`).join('');
             const gal = (a.gallery || []).slice(1);
@@ -130,7 +131,7 @@ page = head + """
                 document.getElementById('more-news').classList.remove('hidden');
                 document.getElementById('more-news-list').innerHTML = more.map(x => `<a href="news.html?id=${encodeURIComponent(x.matchId)}"
                     class="group block bg-brand-card border border-white/10 hover:border-brand-red/60 rounded-2xl p-5 transition">
-                    <span class="text-xs text-gray-400">${esc(timeAgo(x.createdAt || x.date))} · ${result(x)} ${x.score.club}-${x.score.opponent}</span>
+                    <span class="text-xs text-gray-400">${esc(timeAgo(x.createdAt || x.date))} · ${x.score ? result(x) + ' ' + x.score.club + '-' + x.score.opponent : 'Match preview'}</span>
                     <span class="block text-white group-hover:text-brand-red font-black text-lg leading-snug mt-1 transition-colors">${esc(x.title)}</span></a>`).join('');
             }
             document.getElementById('share-btn').addEventListener('click', async () => {

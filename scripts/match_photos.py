@@ -32,7 +32,7 @@ DEFAULT_FOLDER = "1ejtOQzeI4tbn52PKtfCXMt-1bxrJm_z4"
 ARCHIVE_NAME = "archive"
 FOLDER_MIME = "application/vnd.google-apps.folder"
 
-MAX_PHOTOS = 8              # per article
+MAX_PHOTOS = 3              # per article: 1 cover + 2 in the gallery
 MAX_BYTES = 25_000_000      # skip anything bigger than this (videos, huge raw files)
 WEB_SIZE = 1600             # longest side on the website
 AI_SIZE = 640               # longest side of the copy sent to Gemini (keeps it cheap)

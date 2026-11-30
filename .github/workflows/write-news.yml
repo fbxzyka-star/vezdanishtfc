@@ -12,6 +12,14 @@ on:
         description: "Only test the connection to Gemini (one tiny request, no article)"
         type: boolean
         default: false
+      add_photos:
+        description: "Add the photos waiting in Drive to the latest match report"
+        type: boolean
+        default: false
+      preview:
+        description: "Write a preview of the next match (within 10 days)"
+        type: boolean
+        default: false
       photos_check:
         description: "Only check that the Google Drive photo folder can be read (no Gemini, no cost)"
         type: boolean
@@ -48,7 +56,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GOOGLE_DRIVE_CREDENTIALS: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
           GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID }}
-        run: python scripts/write_news.py ${{ inputs.ping && '--ping' || '' }} ${{ inputs.photos_check && '--photos-check' || '' }}
+        run: python scripts/write_news.py ${{ inputs.ping && '--ping' || '' }} ${{ inputs.photos_check && '--photos-check' || '' }} ${{ inputs.add_photos && '--add-photos' || '' }} ${{ inputs.preview && '--preview' || '' }}
 
       - name: Commit if data changed
         run: |

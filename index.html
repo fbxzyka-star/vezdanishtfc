@@ -1097,7 +1097,7 @@
             const home = a.venue === 'home';
             const us = crest('assets/logo.png', 'ring-4 ring-brand-red');
             const them = crest(a.opponentLogo, 'ring-4 ring-white/20');
-            const score = home ? `${a.score.club}-${a.score.opponent}` : `${a.score.opponent}-${a.score.club}`;
+            const score = !a.score ? 'VS' : home ? `${a.score.club}-${a.score.opponent}` : `${a.score.opponent}-${a.score.club}`;
             return `<div class="absolute inset-0 news-stripes"></div>
                 <div class="absolute inset-0 flex justify-center gap-4 sm:gap-8 ${big ? 'items-start pt-10 sm:items-center sm:pt-0 sm:pb-28' : 'items-center pt-12'}">
                     ${home ? us : them}
@@ -1112,14 +1112,15 @@
         ]).then(([news, matches, scorers]) => {
             const list = (news.articles || []).slice(0, 5);
             if (!list.length) return;
-            const tag = a => `<span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>`;
+            const tag = a => `<span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">${a.kind === 'preview' ? 'Match preview' : 'Match report'}</span>`;
+            const kickOff = a => new Date(a.kickOff || a.date).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' });
             const result = a => ({ win: 'Win', loss: 'Loss', draw: 'Draw' }[a.result] || 'Full time');
             const body = a => (a.paragraphs || []).map(p => `<p class="mb-3 last:mb-0">${esc(p)}</p>`).join('');
             const more = (a, cls) => `<a href="news.html?id=${encodeURIComponent(a.matchId)}" class="inline-flex items-center gap-1.5 text-brand-accent font-bold uppercase text-xs tracking-wider hover:underline ${cls}">
-                    Read full report <i class="fa-solid fa-arrow-right text-[10px]"></i></a>`;
+                    ${a.kind === 'preview' ? 'Read preview' : 'Read full report'} <i class="fa-solid fa-arrow-right text-[10px]"></i></a>`;
             const meta = a => `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-400 text-xs sm:text-sm">
                     <span><i class="fa-regular fa-clock text-brand-red mr-1.5"></i>${esc(timeAgo(a.createdAt || a.date))}</span>
-                    <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span>
+                    <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${a.kind === 'preview' ? 'Kick-off ' + esc(kickOff(a)) : result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span>
                 </div>`;
 
             const [f, ...rest] = list;

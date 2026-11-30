@@ -115,6 +115,73 @@ def facts_for(match, data, scorers_now, match_scorers):
     }
 
 
+HALL = "Sporthal Uitgedekt Schoor, Rumst"
+
+
+def preview_facts(match, data, scorers_now):
+    our_id = data["club"]["teamId"]
+    opponent = match["away"] if match["isHome"] else match["home"]
+    table = sorted(data.get("standings", []), key=lambda s: s["position"])
+    row = lambda tid: next((s for s in table if s["teamId"] == tid), None)
+    us, them = row(our_id), row(opponent["id"])
+    played = [m for m in data["matches"] if m.get("state") == "finished"]
+    streak = 0
+    for m in reversed(played):
+        if m.get("result") != "W":
+            break
+        streak += 1
+    venue_games = [m for m in played if m["isHome"] == match["isHome"]]
+    record = {k: sum(1 for m in venue_games if m.get("result") == r) for k, r in (("won", "W"), ("drawn", "D"), ("lost", "L"))}
+    last = played[-1] if played else None
+    top = sorted(scorers_now.items(), key=lambda kv: -kv[1])[:3]
+    start = datetime.fromisoformat(match["start"])
+    pos = lambda r: r and {"position": r["position"], "points": r["points"], "played": r["matchesPlayed"],
+                           "goalsFor": r["goalsFor"], "goalsAgainst": r["goalsAgainst"]}
+    return {
+        "club": CLUB,
+        "competition": "Futsal, 2 Prov. Antwerpen (Voetbal Vlaanderen)",
+        "date": start.strftime("%A %d %B %Y"),
+        "kickOff": start.strftime("%H:%M"),
+        "venue": "home" if match["isHome"] else "away",
+        "hall": HALL if match["isHome"] else None,
+        "opponent": nice(opponent["name"]),
+        "clubTable": pos(us),
+        "opponentTable": pos(them),
+        "teamsInLeague": len(table),
+        "currentWinningStreak": streak,
+        ("homeRecord" if match["isHome"] else "awayRecord"): record,
+        "lastFiveResults": "".join(m.get("result") or "" for m in played[-5:]),
+        "lastMatch": last and {
+            "opponent": nice((last["away"] if last["isHome"] else last["home"])["name"]),
+            "score": f'{last["homeGoals"] if last["isHome"] else last["awayGoals"]}-{last["awayGoals"] if last["isHome"] else last["homeGoals"]}',
+            "venue": "home" if last["isHome"] else "away",
+        },
+        "seasonTopScorers": [{"name": n, "goals": g} for n, g in top],
+    }
+
+
+PREVIEW_PROMPT = """You are the press officer of {club}, an amateur futsal club in Belgium.
+Write a short, lively match preview in English for the club website, based ONLY on the facts below.
+
+Rules:
+- Use only these facts. Do not invent anything: no injuries, no line-ups, no quotes, no predictions
+  of the score, no player names other than the ones listed, no weather, no ticket prices.
+- Mention the date, kick-off time, venue (home or away; for a home game name the hall given) and the opponent.
+- Use the form, the home/away record and both teams' league positions to build anticipation.
+- Opponent names in normal capitalisation, as given.
+- Warm and positive about the club, respectful to the opponent; invite fans to come and support.
+- 2 to 3 short paragraphs, about 110 to 170 words in total. Plain text, no markdown, no emojis, no hashtags.
+
+Facts (JSON):
+{facts}
+"""
+
+PHOTOS_ONLY_PROMPT = """These are photos from the futsal match of {club} against {opponent}
+(final score {ours}-{theirs} for {club}). Do not write an article.
+"""
+
+COVER_SCHEMA = {"type": "OBJECT", "properties": {}, "required": []}
+
 PROMPT = """You are the press officer of {club}, an amateur futsal club in Belgium.
 Write a short, lively match report in English for the club website, based ONLY on the facts below.
 
@@ -157,17 +224,25 @@ PHOTO_SCHEMA_EXTRA = {
 }
 
 
+def with_photos(text, schema, photos):
+    """Add the photo instructions and fields when there are photos."""
+    if not photos:
+        return text, schema
+    text += PHOTO_PROMPT.format(n=len(photos), last=len(photos) - 1)
+    schema = {**schema, "properties": {**schema["properties"], **PHOTO_SCHEMA_EXTRA},
+              "required": schema["required"] + ["coverIndex", "captions"]}
+    return text, schema
+
+
 def ask_gemini(facts, key, model, photos=None):
-    photos = photos or []
     text = PROMPT.format(club=CLUB, ours=facts["score"]["club"], theirs=facts["score"]["opponent"],
                          facts=json.dumps(facts, ensure_ascii=False, indent=2))
-    schema = SCHEMA
-    parts = []
-    if photos:
-        text += PHOTO_PROMPT.format(n=len(photos), last=len(photos) - 1)
-        schema = {**SCHEMA, "properties": {**SCHEMA["properties"], **PHOTO_SCHEMA_EXTRA},
-                  "required": SCHEMA["required"] + ["coverIndex", "captions"]}
-        parts = [{"inlineData": {"mimeType": "image/jpeg", "data": p["ai"]}} for p in photos]
+    text, schema = with_photos(text, SCHEMA, photos)
+    return gemini_json(key, model, text, schema, photos)
+
+
+def gemini_json(key, model, text, schema, photos=None):
+    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": p["ai"]}} for p in (photos or [])]
     body = {
         "contents": [{"role": "user", "parts": [{"text": text}] + parts}],
         "generationConfig": {
@@ -240,6 +315,71 @@ def check(article, facts):
     return None
 
 
+def add_photos_to_latest(news, key, model):
+    """Put the photos waiting in Drive into the latest match report (cover + gallery)."""
+    target = next((a for a in news["articles"] if a.get("kind", "report") == "report"), None)
+    if not target or not photo_lib.configured():
+        print("No match report or no Drive access; nothing to add.")
+        return
+    files = photo_lib.list_new_photos(set(news.get("usedPhotos", [])))
+    photos = photo_lib.fetch_and_prepare(target["matchId"], files) if files else []
+    if not photos:
+        print("No new photos in the Drive folder.")
+        return
+    text = PHOTOS_ONLY_PROMPT.format(club=CLUB, opponent=target["opponent"],
+                                     ours=target["score"]["club"], theirs=target["score"]["opponent"])
+    text, schema = with_photos(text, COVER_SCHEMA, photos)
+    picks = gemini_json(key, model, text, schema, photos)
+    target.update(photo_fields(picks, photos))
+    news["usedPhotos"] = (news.get("usedPhotos", []) + [p["id"] for p in photos])[-500:]
+    photo_lib.archive([p["id"] for p in photos])
+    print(f"Added {len(photos)} photo(s) to: {target['title']}")
+
+
+def write_preview(news, key, model):
+    """Preview of the next game (within 10 days), with a photo from the latest report as cover."""
+    data = load(MATCHES, None)
+    now = datetime.now(timezone.utc)
+    upcoming = [m for m in data["matches"] if m.get("state") == "planned"
+                and now <= datetime.fromisoformat(m["start"]) <= now + timedelta(days=10)]
+    if not upcoming:
+        print("No match in the next 10 days; no preview.")
+        return
+    match = min(upcoming, key=lambda m: m["start"])
+    pid = "p" + str(match["id"])
+    if any(a["matchId"] == pid for a in news["articles"]):
+        print("Preview already written.")
+        return
+    facts = preview_facts(match, data, scorer_map(load(SCORERS, {})))
+    text = PREVIEW_PROMPT.format(club=CLUB, facts=json.dumps(facts, ensure_ascii=False, indent=2))
+    article = gemini_json(key, model, text, SCHEMA)
+    if not article.get("title") or not article.get("paragraphs"):
+        sys.exit("Preview came back empty.")
+    opponent = match["away"] if match["isHome"] else match["home"]
+    entry = {
+        "kind": "preview",
+        "matchId": pid,
+        "date": match["start"],
+        "title": article["title"].strip(),
+        "summary": article["summary"].strip(),
+        "paragraphs": [p.strip() for p in article["paragraphs"] if p.strip()],
+        "opponent": facts["opponent"],
+        "venue": facts["venue"],
+        "kickOff": match["start"],
+        "opponentLogo": opponent.get("logo"),
+        "createdAt": now.replace(microsecond=0).isoformat(),
+        "model": article.get("_model", model),
+    }
+    # cover: a club photo from the latest report, not the one already used as that report's cover
+    report = next((a for a in news["articles"] if a.get("kind", "report") == "report" and a.get("gallery")), None)
+    if report:
+        spare = report["gallery"][1:] or report["gallery"]
+        entry["image"] = spare[0]["src"]
+        entry["gallery"] = [spare[0]]
+    news["articles"].insert(0, entry)
+    print(f"Wrote preview: {entry['title']}")
+
+
 def ping(key, model):
     """Smallest possible request: checks that the key, model and billing work (a few tokens)."""
     body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the single word OK."}]}],
@@ -274,6 +414,17 @@ def main():
             photo_lib.check()
         except urllib.error.HTTPError as e:
             sys.exit(f"Drive error {e.code}: {e.read()[:400].decode(errors='replace')}")
+        return
+
+    if "--add-photos" in sys.argv or "--preview" in sys.argv:
+        news = load(NEWS, {"articles": []})
+        if "--add-photos" in sys.argv:
+            add_photos_to_latest(news, key, model)
+        if "--preview" in sys.argv:
+            write_preview(news, key, model)
+        news["articles"] = sorted(news["articles"], key=lambda a: a["date"], reverse=True)[:KEEP_ARTICLES]
+        news["updatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        NEWS.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
 
     if "--ping" in sys.argv:
