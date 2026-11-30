@@ -1,0 +1,50 @@
+name: Write match news
+
+on:
+  schedule:
+    # Saturday and Sunday morning (UTC): after the Friday games, once scores and the
+    # scorers Excel have been picked up. Does nothing when there is no new result.
+    - cron: "41 8 * * 6"
+    - cron: "41 8 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site-data
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh scores and scorers first
+        run: |
+          python scripts/fetch_scores.py || echo "Scores refresh failed; using the data in the repository."
+          python scripts/fetch_scorers.py || echo "Scorers refresh failed; using the data in the repository."
+
+      - name: Write match reports with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/write_news.py
+
+      - name: Commit if data changed
+        run: |
+          if git diff --quiet -- data/; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json data/matches.json data/scorers.json
+          git commit -m "Add match news"
+          for i in 1 2 3; do git pull --rebase --quiet && git push && exit 0; sleep 5; done
+          exit 1
