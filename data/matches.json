@@ -593,9 +593,24 @@
       "goalDifference": 19
     },
     {
+      "teamId": "367155",
+      "name": "FUTSAL ATLAS LIONS HOBOKEN A",
+      "position": 6,
+      "clubId": "9618",
+      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg",
+      "points": 13,
+      "matchesPlayed": 11,
+      "matchesWon": 4,
+      "matchesLost": 6,
+      "matchesDrawn": 1,
+      "goalsFor": 52,
+      "goalsAgainst": 32,
+      "goalDifference": 20
+    },
+    {
       "teamId": "373694",
       "name": "FC LOS INCAS ANTWERPEN",
-      "position": 6,
+      "position": 7,
       "clubId": "9722",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/no_logo.jpg",
       "points": 13,
@@ -610,7 +625,7 @@
     {
       "teamId": "369334",
       "name": "FC VEZHDANISHT RUMST",
-      "position": 7,
+      "position": 8,
       "clubId": "10000",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg",
       "points": 12,
@@ -621,21 +636,6 @@
       "goalsFor": 30,
       "goalsAgainst": 47,
       "goalDifference": -17
-    },
-    {
-      "teamId": "367155",
-      "name": "FUTSAL ATLAS LIONS HOBOKEN A",
-      "position": 8,
-      "clubId": "9618",
-      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg",
-      "points": 10,
-      "matchesPlayed": 10,
-      "matchesWon": 3,
-      "matchesLost": 6,
-      "matchesDrawn": 1,
-      "goalsFor": 39,
-      "goalsAgainst": 30,
-      "goalDifference": 9
     },
     {
       "teamId": "372363",
@@ -659,13 +659,13 @@
       "clubId": "9784",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27731.jpg",
       "points": 9,
-      "matchesPlayed": 8,
+      "matchesPlayed": 9,
       "matchesWon": 3,
-      "matchesLost": 5,
+      "matchesLost": 6,
       "matchesDrawn": 0,
-      "goalsFor": 40,
-      "goalsAgainst": 49,
-      "goalDifference": -9
+      "goalsFor": 42,
+      "goalsAgainst": 62,
+      "goalDifference": -20
     },
     {
       "teamId": "375176",
@@ -716,6 +716,25 @@
         "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg"
       },
       "homeGoals": 7,
+      "awayGoals": 2
+    },
+    {
+      "id": "7614557",
+      "start": "2026-11-30T20:00:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "367155",
+        "name": "Futsal Atlas Lions Hoboken A",
+        "clubId": "9618",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg"
+      },
+      "away": {
+        "id": "364937",
+        "name": "ZVK LEEST B",
+        "clubId": "9784",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27731.jpg"
+      },
+      "homeGoals": 13,
       "awayGoals": 2
     },
     {
@@ -907,28 +926,9 @@
       },
       "homeGoals": 7,
       "awayGoals": 0
-    },
-    {
-      "id": "7614544",
-      "start": "2026-11-13T22:00:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "372316",
-        "name": "FT Fusion United Antwerp",
-        "clubId": "9507",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg"
-      },
-      "away": {
-        "id": "367333",
-        "name": "Elite Kiel Antwerpen B",
-        "clubId": "9632",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27687.jpg"
-      },
-      "homeGoals": 1,
-      "awayGoals": 2
     }
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-01T05:46:07+00:00"
+  "updatedAt": "2026-12-01T10:13:41+00:00"
 }
