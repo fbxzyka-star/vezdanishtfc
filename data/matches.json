@@ -623,9 +623,24 @@
       "goalDifference": -9
     },
     {
+      "teamId": "372363",
+      "name": "MERIDIAN ANTWERPEN",
+      "position": 8,
+      "clubId": "10003",
+      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg",
+      "points": 12,
+      "matchesPlayed": 10,
+      "matchesWon": 4,
+      "matchesLost": 6,
+      "matchesDrawn": 0,
+      "goalsFor": 37,
+      "goalsAgainst": 33,
+      "goalDifference": 4
+    },
+    {
       "teamId": "369334",
       "name": "FC VEZHDANISHT RUMST",
-      "position": 8,
+      "position": 9,
       "clubId": "10000",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg",
       "points": 12,
@@ -636,21 +651,6 @@
       "goalsFor": 30,
       "goalsAgainst": 47,
       "goalDifference": -17
-    },
-    {
-      "teamId": "372363",
-      "name": "MERIDIAN ANTWERPEN",
-      "position": 9,
-      "clubId": "10003",
-      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg",
-      "points": 9,
-      "matchesPlayed": 9,
-      "matchesWon": 3,
-      "matchesLost": 6,
-      "matchesDrawn": 0,
-      "goalsFor": 31,
-      "goalsAgainst": 32,
-      "goalDifference": -1
     },
     {
       "teamId": "364937",
@@ -674,13 +674,13 @@
       "clubId": "9891",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27765.jpg",
       "points": 6,
-      "matchesPlayed": 10,
+      "matchesPlayed": 11,
       "matchesWon": 2,
-      "matchesLost": 8,
+      "matchesLost": 9,
       "matchesDrawn": 0,
-      "goalsFor": 29,
-      "goalsAgainst": 50,
-      "goalDifference": -21
+      "goalsFor": 30,
+      "goalsAgainst": 56,
+      "goalDifference": -26
     },
     {
       "teamId": "367157",
@@ -699,6 +699,25 @@
     }
   ],
   "leagueResults": [
+    {
+      "id": "7614559",
+      "start": "2026-12-01T22:00:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "372363",
+        "name": "MERIDIAN ANTWERPEN",
+        "clubId": "10003",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg"
+      },
+      "away": {
+        "id": "375176",
+        "name": "KONINKLIJKE DOVEN SPORT A",
+        "clubId": "9891",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27765.jpg"
+      },
+      "homeGoals": 6,
+      "awayGoals": 1
+    },
     {
       "id": "7614558",
       "start": "2026-11-30T21:00:00+01:00",
@@ -907,28 +926,9 @@
       },
       "homeGoals": 7,
       "awayGoals": 6
-    },
-    {
-      "id": "7614545",
-      "start": "2026-11-16T20:00:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "367155",
-        "name": "Futsal Atlas Lions Hoboken A",
-        "clubId": "9618",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg"
-      },
-      "away": {
-        "id": "367157",
-        "name": "Futsal Atlas Lions Hoboken B",
-        "clubId": "9618",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg"
-      },
-      "homeGoals": 7,
-      "awayGoals": 0
     }
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-01T10:13:41+00:00"
+  "updatedAt": "2026-12-02T02:17:01+00:00"
 }
