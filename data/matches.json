@@ -518,34 +518,34 @@
   ],
   "standings": [
     {
-      "teamId": "374571",
-      "name": "FT ASSYRISKA ANTWERPEN",
-      "position": 1,
-      "clubId": "9838",
-      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27742.jpg",
-      "points": 25,
-      "matchesPlayed": 9,
-      "matchesWon": 8,
-      "matchesLost": 0,
-      "matchesDrawn": 1,
-      "goalsFor": 35,
-      "goalsAgainst": 14,
-      "goalDifference": 21
-    },
-    {
       "teamId": "367333",
       "name": "S.V.C. FUTSAL ELITE KIEL ANTWERPEN B",
-      "position": 2,
+      "position": 1,
       "clubId": "9632",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27687.jpg",
-      "points": 23,
-      "matchesPlayed": 9,
-      "matchesWon": 7,
+      "points": 26,
+      "matchesPlayed": 10,
+      "matchesWon": 8,
       "matchesLost": 0,
       "matchesDrawn": 2,
-      "goalsFor": 44,
-      "goalsAgainst": 22,
-      "goalDifference": 22
+      "goalsFor": 48,
+      "goalsAgainst": 25,
+      "goalDifference": 23
+    },
+    {
+      "teamId": "374571",
+      "name": "FT ASSYRISKA ANTWERPEN",
+      "position": 2,
+      "clubId": "9838",
+      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27742.jpg",
+      "points": 26,
+      "matchesPlayed": 10,
+      "matchesWon": 8,
+      "matchesLost": 0,
+      "matchesDrawn": 2,
+      "goalsFor": 39,
+      "goalsAgainst": 18,
+      "goalDifference": 21
     },
     {
       "teamId": "370975",
@@ -568,13 +568,13 @@
       "position": 4,
       "clubId": "9887",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg",
-      "points": 16,
-      "matchesPlayed": 6,
+      "points": 17,
+      "matchesPlayed": 7,
       "matchesWon": 5,
       "matchesLost": 0,
-      "matchesDrawn": 1,
-      "goalsFor": 27,
-      "goalsAgainst": 12,
+      "matchesDrawn": 2,
+      "goalsFor": 31,
+      "goalsAgainst": 16,
       "goalDifference": 15
     },
     {
@@ -614,13 +614,13 @@
       "clubId": "9722",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/no_logo.jpg",
       "points": 13,
-      "matchesPlayed": 10,
+      "matchesPlayed": 11,
       "matchesWon": 4,
-      "matchesLost": 5,
+      "matchesLost": 6,
       "matchesDrawn": 1,
-      "goalsFor": 43,
-      "goalsAgainst": 52,
-      "goalDifference": -9
+      "goalsFor": 46,
+      "goalsAgainst": 56,
+      "goalDifference": -10
     },
     {
       "teamId": "372363",
@@ -699,6 +699,44 @@
     }
   ],
   "leagueResults": [
+    {
+      "id": "7614561",
+      "start": "2026-12-02T22:00:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "374571",
+        "name": "FT ASSYRISKA ANTWERPEN",
+        "clubId": "9838",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27742.jpg"
+      },
+      "away": {
+        "id": "373484",
+        "name": "FT FIT2PLAY HERENTALS",
+        "clubId": "9887",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg"
+      },
+      "homeGoals": 4,
+      "awayGoals": 4
+    },
+    {
+      "id": "7614560",
+      "start": "2026-12-02T22:00:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "367333",
+        "name": "Elite Kiel Antwerpen B",
+        "clubId": "9632",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27687.jpg"
+      },
+      "away": {
+        "id": "373694",
+        "name": "FC Los Incas Antwerpen",
+        "clubId": "9722",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/no_logo.jpg"
+      },
+      "homeGoals": 4,
+      "awayGoals": 3
+    },
     {
       "id": "7614559",
       "start": "2026-12-01T22:00:00+01:00",
@@ -888,47 +926,9 @@
       },
       "homeGoals": 4,
       "awayGoals": 1
-    },
-    {
-      "id": "7614547",
-      "start": "2026-11-17T22:00:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "373694",
-        "name": "FC Los Incas Antwerpen",
-        "clubId": "9722",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/no_logo.jpg"
-      },
-      "away": {
-        "id": "373484",
-        "name": "FT FIT2PLAY HERENTALS",
-        "clubId": "9887",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg"
-      },
-      "homeGoals": 3,
-      "awayGoals": 4
-    },
-    {
-      "id": "7614546",
-      "start": "2026-11-16T21:00:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "370975",
-        "name": "FUTSAL CLUB ANTWERPEN UNI B",
-        "clubId": "9760",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27717.jpg"
-      },
-      "away": {
-        "id": "372363",
-        "name": "MERIDIAN ANTWERPEN",
-        "clubId": "10003",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg"
-      },
-      "homeGoals": 7,
-      "awayGoals": 6
     }
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-02T02:17:01+00:00"
+  "updatedAt": "2026-12-03T02:08:03+00:00"
 }
