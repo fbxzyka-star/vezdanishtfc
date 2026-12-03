@@ -51,6 +51,7 @@ page = head + """
                 <div id="report-meta" class="mb-6"></div>
                 <p id="report-summary" class="text-white text-lg sm:text-xl font-semibold leading-relaxed mb-6 pb-6 border-b border-white/10"></p>
                 <div id="report-body" class="text-gray-200 text-base sm:text-lg leading-relaxed"></div>
+                <p class="mt-6 text-xs text-gray-500 italic">This report was written automatically from official match data and published by FC Vezhdanisht Rumst.</p>
             </div>
             <section id="report-gallery" class="hidden mt-10">
                 <h2 class="text-white font-teko text-4xl font-black uppercase tracking-wide mb-4">Match photos</h2>
