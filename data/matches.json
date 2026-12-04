@@ -173,7 +173,7 @@
     {
       "id": "7614562",
       "start": "2026-12-04T20:30:00+01:00",
-      "state": "planned",
+      "state": "finished",
       "series": "2 Prov. Antwerpen",
       "home": {
         "id": "369334",
@@ -187,11 +187,11 @@
         "clubId": "9507",
         "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg"
       },
-      "homeGoals": null,
-      "awayGoals": null,
-      "status": "planned",
+      "homeGoals": 6,
+      "awayGoals": 2,
+      "status": "finished",
       "isHome": true,
-      "result": null
+      "result": "W"
     },
     {
       "id": "7614540",
@@ -553,14 +553,14 @@
       "position": 3,
       "clubId": "9760",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27717.jpg",
-      "points": 20,
-      "matchesPlayed": 11,
-      "matchesWon": 6,
+      "points": 23,
+      "matchesPlayed": 12,
+      "matchesWon": 7,
       "matchesLost": 3,
       "matchesDrawn": 2,
-      "goalsFor": 50,
+      "goalsFor": 55,
       "goalsAgainst": 41,
-      "goalDifference": 9
+      "goalDifference": 14
     },
     {
       "teamId": "373484",
@@ -584,18 +584,33 @@
       "clubId": "9507",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg",
       "points": 15,
-      "matchesPlayed": 9,
+      "matchesPlayed": 10,
       "matchesWon": 5,
-      "matchesLost": 4,
+      "matchesLost": 5,
       "matchesDrawn": 0,
-      "goalsFor": 49,
-      "goalsAgainst": 30,
-      "goalDifference": 19
+      "goalsFor": 51,
+      "goalsAgainst": 36,
+      "goalDifference": 15
+    },
+    {
+      "teamId": "369334",
+      "name": "FC VEZHDANISHT RUMST",
+      "position": 6,
+      "clubId": "10000",
+      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg",
+      "points": 15,
+      "matchesPlayed": 8,
+      "matchesWon": 5,
+      "matchesLost": 3,
+      "matchesDrawn": 0,
+      "goalsFor": 36,
+      "goalsAgainst": 49,
+      "goalDifference": -13
     },
     {
       "teamId": "367155",
       "name": "FUTSAL ATLAS LIONS HOBOKEN A",
-      "position": 6,
+      "position": 7,
       "clubId": "9618",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg",
       "points": 13,
@@ -610,7 +625,7 @@
     {
       "teamId": "373694",
       "name": "FC LOS INCAS ANTWERPEN",
-      "position": 7,
+      "position": 8,
       "clubId": "9722",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/no_logo.jpg",
       "points": 13,
@@ -625,7 +640,7 @@
     {
       "teamId": "372363",
       "name": "MERIDIAN ANTWERPEN",
-      "position": 8,
+      "position": 9,
       "clubId": "10003",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg",
       "points": 12,
@@ -638,34 +653,19 @@
       "goalDifference": 4
     },
     {
-      "teamId": "369334",
-      "name": "FC VEZHDANISHT RUMST",
-      "position": 9,
-      "clubId": "10000",
-      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg",
-      "points": 12,
-      "matchesPlayed": 7,
-      "matchesWon": 4,
-      "matchesLost": 3,
-      "matchesDrawn": 0,
-      "goalsFor": 30,
-      "goalsAgainst": 47,
-      "goalDifference": -17
-    },
-    {
       "teamId": "364937",
       "name": "ZVK LEEST B",
       "position": 10,
       "clubId": "9784",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27731.jpg",
       "points": 9,
-      "matchesPlayed": 9,
+      "matchesPlayed": 10,
       "matchesWon": 3,
-      "matchesLost": 6,
+      "matchesLost": 7,
       "matchesDrawn": 0,
       "goalsFor": 42,
-      "goalsAgainst": 62,
-      "goalDifference": -20
+      "goalsAgainst": 67,
+      "goalDifference": -25
     },
     {
       "teamId": "375176",
@@ -699,6 +699,25 @@
     }
   ],
   "leagueResults": [
+    {
+      "id": "7614562",
+      "start": "2026-12-04T20:30:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "369334",
+        "name": "FC VEZHDANISHT RUMST",
+        "clubId": "10000",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg"
+      },
+      "away": {
+        "id": "372316",
+        "name": "FT Fusion United Antwerp",
+        "clubId": "9507",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg"
+      },
+      "homeGoals": 6,
+      "awayGoals": 2
+    },
     {
       "id": "7614561",
       "start": "2026-12-02T22:00:00+01:00",
@@ -907,28 +926,9 @@
       },
       "homeGoals": 4,
       "awayGoals": 3
-    },
-    {
-      "id": "7614549",
-      "start": "2026-11-18T22:00:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "374571",
-        "name": "FT ASSYRISKA ANTWERPEN",
-        "clubId": "9838",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27742.jpg"
-      },
-      "away": {
-        "id": "372316",
-        "name": "FT Fusion United Antwerp",
-        "clubId": "9507",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg"
-      },
-      "homeGoals": 4,
-      "awayGoals": 1
     }
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-04T10:27:02+00:00"
+  "updatedAt": "2026-12-04T22:04:53+00:00"
 }
