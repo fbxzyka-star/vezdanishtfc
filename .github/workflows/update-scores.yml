@@ -5,6 +5,9 @@ on:
     # Every 3 hours (UTC), plus extra runs on match evenings (Mon-Fri, 20:00-23:59 UTC).
     - cron: "17 */3 * * *"
     - cron: "47 20-23 * * 1-5"
+    # Friday match nights (most home games): every 15 minutes 21:00-01:00 Brussels time,
+    # because GitHub sometimes skips scheduled runs when it is busy.
+    - cron: "*/15 20-23 * * 5"
   workflow_dispatch:
 
 permissions:
