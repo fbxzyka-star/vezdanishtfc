@@ -125,29 +125,6 @@
       "result": "W"
     },
     {
-      "id": "7614540",
-      "start": "2026-11-10T22:00:00+01:00",
-      "state": "postponed",
-      "series": "2 Prov. Antwerpen",
-      "home": {
-        "id": "372363",
-        "name": "MERIDIAN ANTWERPEN",
-        "clubId": "10003",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg"
-      },
-      "away": {
-        "id": "369334",
-        "name": "FC VEZHDANISHT RUMST",
-        "clubId": "10000",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg"
-      },
-      "homeGoals": null,
-      "awayGoals": null,
-      "status": "postponed",
-      "isHome": false,
-      "result": null
-    },
-    {
       "id": "7614550",
       "start": "2026-11-20T20:30:00+01:00",
       "state": "finished",
@@ -214,6 +191,29 @@
       "awayGoals": null,
       "status": "planned",
       "isHome": true,
+      "result": null
+    },
+    {
+      "id": "7614540",
+      "start": "2026-12-11T21:00:00+01:00",
+      "state": "planned",
+      "series": "2 Prov. Antwerpen",
+      "home": {
+        "id": "372363",
+        "name": "MERIDIAN ANTWERPEN",
+        "clubId": "10003",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg"
+      },
+      "away": {
+        "id": "369334",
+        "name": "FC VEZHDANISHT RUMST",
+        "clubId": "10000",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg"
+      },
+      "homeGoals": null,
+      "awayGoals": null,
+      "status": "planned",
+      "isHome": false,
       "result": null
     },
     {
@@ -930,5 +930,5 @@
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-03T02:08:03+00:00"
+  "updatedAt": "2026-12-04T10:27:02+00:00"
 }
