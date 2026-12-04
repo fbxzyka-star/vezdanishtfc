@@ -5,16 +5,12 @@
       "goals": 11
     },
     {
+      "name": "Bruce Gnana Saoro Haba",
+      "goals": 8
+    },
+    {
       "name": "Umar Bah",
       "goals": 5
-    },
-    {
-      "name": "Bruce Gnana Saoro Haba",
-      "goals": 4
-    },
-    {
-      "name": "Mohamed Marcelin Saoro Haba",
-      "goals": 4
     },
     {
       "name": "Omar Zyka",
@@ -33,10 +29,14 @@
       "goals": 2
     },
     {
+      "name": "Mohamed Marcelin Saoro Haba",
+      "goals": 2
+    },
+    {
       "name": "Aurel Zyka",
       "goals": 1
     }
   ],
-  "totalGoals": 34,
-  "updatedAt": "2026-12-04T22:08:58+00:00"
+  "totalGoals": 36,
+  "updatedAt": "2026-12-04T22:11:10+00:00"
 }
