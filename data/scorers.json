@@ -2,7 +2,7 @@
   "scorers": [
     {
       "name": "Maurice Kone",
-      "goals": 10
+      "goals": 11
     },
     {
       "name": "Umar Bah",
@@ -11,6 +11,14 @@
     {
       "name": "Bruce Gnana Saoro Haba",
       "goals": 4
+    },
+    {
+      "name": "Mohamed Marcelin Saoro Haba",
+      "goals": 4
+    },
+    {
+      "name": "Omar Zyka",
+      "goals": 3
     },
     {
       "name": "Ali Tahirovic",
@@ -25,18 +33,10 @@
       "goals": 2
     },
     {
-      "name": "Mohamed Marcelin Saoro Haba",
-      "goals": 2
-    },
-    {
-      "name": "Omar Zyka",
-      "goals": 2
-    },
-    {
       "name": "Aurel Zyka",
       "goals": 1
     }
   ],
-  "totalGoals": 30,
-  "updatedAt": "2026-11-29T12:43:13+00:00"
+  "totalGoals": 34,
+  "updatedAt": "2026-12-04T22:08:58+00:00"
 }
