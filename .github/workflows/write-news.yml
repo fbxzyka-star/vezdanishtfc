@@ -4,8 +4,10 @@ on:
   schedule:
     # Saturday and Sunday morning (UTC): after the Friday games, once scores and the
     # scorers Excel have been picked up. Does nothing when there is no new result.
-    - cron: "41 8 * * 6"
-    - cron: "41 8 * * 0"
+    # GitHub sometimes skips scheduled runs, so try several times. Each run does
+    # nothing (and costs nothing) once the report for the latest game is written.
+    - cron: "41 6,8,10,13,16,19 * * 6"
+    - cron: "41 8,13,18 * * 0"
   workflow_dispatch:
     inputs:
       ping:
