@@ -1,6 +1,27 @@
 {
   "articles": [
     {
+      "matchId": "7614562",
+      "date": "2026-12-04T20:30:00+01:00",
+      "title": "FC Vezhdanisht Rumst beat FT Fusion United Antwerp 6-2 at home",
+      "summary": "FC Vezhdanisht Rumst secured a fifth straight win with a 6-2 home victory against FT Fusion United Antwerp.",
+      "paragraphs": [
+        "FC Vezhdanisht Rumst earned a fifth consecutive win in Futsal, 2 Prov. Antwerpen (Voetbal Vlaanderen) with a 6-2 home victory over FT Fusion United Antwerp on 4 December 2026. We thank our opponents for the fixture.",
+        "Bruce Gnana Saoro Haba led the way with four goals, bringing his season total to eight. Season top scorer Maurice Kone added one goal to move to eleven, while Omar Zyka also scored once to reach three goals for the campaign.",
+        "FC Vezhdanisht Rumst now sit sixth out of twelve teams with fifteen points from eight matches, with five wins, three losses, thirty-six goals for, and forty-nine against, while S.v.c. Futsal Elite Kiel Antwerpen B lead on twenty-six points. Next up is an away match against Meridian Antwerpen on 11 December 2026."
+      ],
+      "score": {
+        "club": 6,
+        "opponent": 2
+      },
+      "opponent": "FT Fusion United Antwerp",
+      "venue": "home",
+      "result": "win",
+      "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg",
+      "createdAt": "2026-12-05T12:32:28+00:00",
+      "model": "gemini-4-hydrogen"
+    },
+    {
       "kind": "preview",
       "matchId": "p7614562",
       "date": "2026-12-04T20:30:00+01:00",
@@ -63,17 +84,17 @@
     "7614550"
   ],
   "scorersBaseline": {
-    "Maurice Kone": 10,
+    "Maurice Kone": 11,
+    "Bruce Gnana Saoro Haba": 8,
     "Umar Bah": 5,
-    "Bruce Gnana Saoro Haba": 4,
+    "Omar Zyka": 3,
     "Ali Tahirovic": 2,
     "Jimmy Geldorp": 2,
     "Keenan Wilssens": 2,
     "Mohamed Marcelin Saoro Haba": 2,
-    "Omar Zyka": 2,
     "Aurel Zyka": 1
   },
-  "updatedAt": "2026-11-30T20:11:41+00:00",
+  "updatedAt": "2026-12-05T12:32:28+00:00",
   "usedPhotos": [
     "1pfXid8zBWs_I_tP4qgYJ9FACJozXeb7N",
     "1jXl-wwga3oYoE44ZGynOfvlhX7x09MhU",
