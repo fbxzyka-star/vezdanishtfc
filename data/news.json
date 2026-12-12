@@ -1,6 +1,27 @@
 {
   "articles": [
     {
+      "matchId": "7614540",
+      "date": "2026-12-11T21:00:00+01:00",
+      "title": "FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen",
+      "summary": "Maurice Kone scored three goals as FC Vezhdanisht Rumst beat Meridian Antwerpen 6-4 away to record five wins in a row.",
+      "paragraphs": [
+        "Against Meridian Antwerpen on 11 December 2026, FC Vezhdanisht Rumst earned a lively 6-4 away victory in Futsal, 2 Prov. Antwerpen (Voetbal Vlaanderen). Our side continued their strong run of form away from home to record a fifth consecutive victory.",
+        "Maurice Kone led the way with three goals, taking his tally to 14 for the campaign. Keenan Wilssens added two goals to reach four for the season, while Adam Boufker scored once to register his first goal of the campaign.",
+        "This win keeps FC Vezhdanisht Rumst in fourth place in the 12-team league with 18 points from nine matches, with six wins and three losses, behind leaders S.v.c. Futsal Elite Kiel Antwerpen B on 26 points. Next up is a home match against FT Fit2play Herentals on 18 December 2026."
+      ],
+      "score": {
+        "club": 6,
+        "opponent": 4
+      },
+      "opponent": "Meridian Antwerpen",
+      "venue": "away",
+      "result": "win",
+      "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg",
+      "createdAt": "2026-12-12T11:26:44+00:00",
+      "model": "gemini-4-hydrogen"
+    },
+    {
       "matchId": "7614562",
       "date": "2026-12-04T20:30:00+01:00",
       "title": "FC Vezhdanisht Rumst beat FT Fusion United Antwerp 6-2 at home",
@@ -84,17 +105,18 @@
     "7614550"
   ],
   "scorersBaseline": {
-    "Maurice Kone": 11,
+    "Maurice Kone": 14,
     "Bruce Gnana Saoro Haba": 8,
     "Umar Bah": 5,
+    "Keenan Wilssens": 4,
     "Omar Zyka": 3,
     "Ali Tahirovic": 2,
     "Jimmy Geldorp": 2,
-    "Keenan Wilssens": 2,
     "Mohamed Marcelin Saoro Haba": 2,
+    "Adam Boufker": 1,
     "Aurel Zyka": 1
   },
-  "updatedAt": "2026-12-05T12:32:28+00:00",
+  "updatedAt": "2026-12-12T11:26:44+00:00",
   "usedPhotos": [
     "1pfXid8zBWs_I_tP4qgYJ9FACJozXeb7N",
     "1jXl-wwga3oYoE44ZGynOfvlhX7x09MhU",
