@@ -524,13 +524,13 @@
       "clubId": "9632",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27687.jpg",
       "points": 26,
-      "matchesPlayed": 10,
+      "matchesPlayed": 11,
       "matchesWon": 8,
-      "matchesLost": 0,
+      "matchesLost": 1,
       "matchesDrawn": 2,
-      "goalsFor": 48,
-      "goalsAgainst": 25,
-      "goalDifference": 23
+      "goalsFor": 50,
+      "goalsAgainst": 28,
+      "goalDifference": 22
     },
     {
       "teamId": "374571",
@@ -563,9 +563,24 @@
       "goalDifference": 14
     },
     {
+      "teamId": "373484",
+      "name": "FT FIT2PLAY HERENTALS",
+      "position": 4,
+      "clubId": "9887",
+      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg",
+      "points": 20,
+      "matchesPlayed": 8,
+      "matchesWon": 6,
+      "matchesLost": 0,
+      "matchesDrawn": 2,
+      "goalsFor": 34,
+      "goalsAgainst": 18,
+      "goalDifference": 16
+    },
+    {
       "teamId": "369334",
       "name": "FC VEZHDANISHT RUMST",
-      "position": 4,
+      "position": 5,
       "clubId": "10000",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg",
       "points": 18,
@@ -576,21 +591,6 @@
       "goalsFor": 42,
       "goalsAgainst": 53,
       "goalDifference": -11
-    },
-    {
-      "teamId": "373484",
-      "name": "FT FIT2PLAY HERENTALS",
-      "position": 5,
-      "clubId": "9887",
-      "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg",
-      "points": 17,
-      "matchesPlayed": 7,
-      "matchesWon": 5,
-      "matchesLost": 0,
-      "matchesDrawn": 2,
-      "goalsFor": 31,
-      "goalsAgainst": 16,
-      "goalDifference": 15
     },
     {
       "teamId": "372316",
@@ -699,6 +699,25 @@
     }
   ],
   "leagueResults": [
+    {
+      "id": "7614551",
+      "start": "2026-12-14T20:30:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "373484",
+        "name": "FT FIT2PLAY HERENTALS",
+        "clubId": "9887",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg"
+      },
+      "away": {
+        "id": "367333",
+        "name": "Elite Kiel Antwerpen B",
+        "clubId": "9632",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27687.jpg"
+      },
+      "homeGoals": 3,
+      "awayGoals": 2
+    },
     {
       "id": "7614540",
       "start": "2026-12-11T21:00:00+01:00",
@@ -907,28 +926,9 @@
       },
       "homeGoals": 3,
       "awayGoals": 8
-    },
-    {
-      "id": "7614550",
-      "start": "2026-11-20T20:30:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "369334",
-        "name": "FC VEZHDANISHT RUMST",
-        "clubId": "10000",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg"
-      },
-      "away": {
-        "id": "375176",
-        "name": "KONINKLIJKE DOVEN SPORT A",
-        "clubId": "9891",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27765.jpg"
-      },
-      "homeGoals": 8,
-      "awayGoals": 4
     }
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-12T02:27:38+00:00"
+  "updatedAt": "2026-12-15T15:08:15+00:00"
 }
