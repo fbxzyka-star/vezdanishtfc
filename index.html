@@ -1070,40 +1070,23 @@
         Promise.all([
             fetch('data/news.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { articles: [] }),
         ]).then(([news]) => {
-            // home page: the newest match report or club news (previews are listed under "More news" on the report page)
+            // home page: the latest match report (previews are listed under "More news" on the report page)
             const all = news.articles || [];
-            const when = x => new Date(x.createdAt || x.date);
-            const latest = all.filter(x => x.kind !== 'preview').sort((p, q) => when(q) - when(p));
-            // club news stays on top for 7 days; newer match reports are then listed under it
-            const pinned = latest.find(x => x.kind === 'club' && Date.now() - when(x) < 7 * 86400000);
-            const list = [pinned || latest[0] || all[0]].filter(Boolean);
-            const others = pinned ? latest.filter(x => x !== pinned && when(x) > when(pinned)).slice(0, 2) : [];
+            const list = [all.find(x => x.kind !== 'preview') || all[0]].filter(Boolean);
             if (!list.length) return;
-            const tag = a => `<span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">${a.kind === 'preview' ? 'Match preview' : a.kind === 'club' ? 'Club news' : 'Match report'}</span>`;
+            const tag = a => `<span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">${a.kind === 'preview' ? 'Match preview' : 'Match report'}</span>`;
             const kickOff = a => new Date(a.kickOff || a.date).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' });
             const result = a => ({ win: 'Win', loss: 'Loss', draw: 'Draw' }[a.result] || 'Full time');
             const body = a => (a.paragraphs || []).map(p => `<p class="mb-3 last:mb-0">${esc(p)}</p>`).join('');
             const more = (a, cls) => `<a href="news.html?id=${encodeURIComponent(a.matchId)}" class="inline-flex items-center gap-1.5 text-brand-accent font-bold uppercase text-xs tracking-wider hover:underline ${cls}">
-                    ${a.kind === 'preview' ? 'Read preview' : a.kind === 'club' ? 'Read more' : 'Read full report'} <i class="fa-solid fa-arrow-right text-[10px]"></i></a>`;
+                    ${a.kind === 'preview' ? 'Read preview' : 'Read full report'} <i class="fa-solid fa-arrow-right text-[10px]"></i></a>`;
             const meta = a => `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-400 text-xs sm:text-sm">
                     <span><i class="fa-regular fa-clock text-brand-red mr-1.5"></i>${esc(timeAgo(a.createdAt || a.date))}</span>
-                    ${a.kind === 'club' ? '<span><i class="fa-solid fa-bullhorn text-brand-red mr-1.5"></i>Official announcement</span>' : `<span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${a.kind === 'preview' ? 'Kick-off ' + esc(kickOff(a)) : result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span>`}
+                    <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${a.kind === 'preview' ? 'Kick-off ' + esc(kickOff(a)) : result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span>
                 </div>`;
 
             const [f] = list;
-            const head = `${tag(f)}
-                        <h3 class="text-white font-black text-2xl sm:text-4xl leading-tight mt-3 mb-2 transition-colors duration-300 group-hover:text-brand-red"><a href="news.html?id=${encodeURIComponent(f.matchId)}" class="news-stretch">${esc(f.title)}</a></h3>
-                        <p class="text-gray-200 text-sm sm:text-base mb-3 max-w-3xl">${esc(f.summary)}</p>
-                        ${meta(f)}`;
-            // with a photo: the whole photo on top (people stay visible) and the text below it
-            if (f.image) document.getElementById('news-featured').innerHTML = `<article data-href="news.html?id=${encodeURIComponent(f.matchId)}" class="news-card cursor-pointer group relative rounded-2xl overflow-hidden border border-white/10 bg-brand-card transition-colors duration-300 hover:border-brand-red/60">
-                <div class="relative w-full overflow-hidden">
-                    <div class="news-zoom"><img src="${esc(f.image)}" alt="${esc((f.gallery && f.gallery[0] && f.gallery[0].caption) || '')}" class="block w-full h-auto" loading="lazy"></div>
-                </div>
-                <div class="relative p-5 sm:p-8 w-full">${head}</div>
-                <div class="px-5 sm:px-8 py-4 border-t border-white/10">${more(f, '')}</div>
-            </article>`;
-            else document.getElementById('news-featured').innerHTML = `<article data-href="news.html?id=${encodeURIComponent(f.matchId)}" class="news-card cursor-pointer group relative rounded-2xl overflow-hidden border border-white/10 bg-brand-card transition-colors duration-300 hover:border-brand-red/60">
+            document.getElementById('news-featured').innerHTML = `<article data-href="news.html?id=${encodeURIComponent(f.matchId)}" class="news-card cursor-pointer group relative rounded-2xl overflow-hidden border border-white/10 bg-brand-card transition-colors duration-300 hover:border-brand-red/60">
                 <div class="relative min-h-[470px] sm:min-h-[460px] flex items-end overflow-hidden">
                     <div class="news-zoom absolute inset-0">${newsVisual(f, true)}</div>
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
@@ -1116,12 +1099,6 @@
                 </div>
                 <div class="px-5 sm:px-8 py-4 border-t border-white/10">${more(f, '')}</div>
             </article>`;
-            if (others.length) document.getElementById('news-featured').insertAdjacentHTML('beforeend', `<div class="mt-4">
-                <p class="text-gray-400 text-xs font-bold uppercase tracking-widest mb-2">More news</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${others.map(x => `<a href="news.html?id=${encodeURIComponent(x.matchId)}"
-                    class="group block bg-brand-card border border-white/10 hover:border-brand-red/60 rounded-2xl p-5 transition">
-                    <span class="text-xs text-gray-400">${esc(timeAgo(x.createdAt || x.date))} · ${x.score ? result(x) + ' ' + x.score.club + '-' + x.score.opponent : 'Club news'}</span>
-                    <span class="block text-white group-hover:text-brand-red font-black text-lg leading-snug mt-1 transition-colors">${esc(x.title)}</span></a>`).join('')}</div></div>`);
             // whole card opens the report page; old #report-<id> links go there too
             document.querySelectorAll('#news .news-card').forEach(c => c.addEventListener('click', e => {
                 if (!e.target.closest('a')) location.href = c.dataset.href;
