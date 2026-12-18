@@ -51,7 +51,7 @@ page = head + """
                 <div id="report-meta" class="mb-6"></div>
                 <p id="report-summary" class="text-white text-lg sm:text-xl font-semibold leading-relaxed mb-6 pb-6 border-b border-white/10"></p>
                 <div id="report-body" class="text-gray-200 text-base sm:text-lg leading-relaxed"></div>
-                <p class="mt-6 text-xs text-gray-500 italic">This report was written automatically from official match data and published by FC Vezhdanisht Rumst.</p>
+                <p id="report-ai-note" class="mt-6 text-xs text-gray-500 italic">This report was written automatically from official match data and published by FC Vezhdanisht Rumst.</p>
             </div>
             <section id="report-gallery" class="hidden mt-10">
                 <h2 class="text-white font-teko text-4xl font-black uppercase tracking-wide mb-4">Match photos</h2>
@@ -115,8 +115,9 @@ page = head + """
             document.getElementById('report-title').textContent = a.title;
             document.getElementById('report-meta').innerHTML = `<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-400 text-sm">
                 <span><i class="fa-regular fa-clock text-brand-red mr-1.5"></i>${esc(timeAgo(a.createdAt || a.date))}</span>
-                <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${a.kind === 'preview' ? 'Kick-off ' + esc(new Date(a.kickOff || a.date).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' })) : result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span></div>`;
-            if (a.kind === 'preview') document.getElementById('report-tag').textContent = 'Match preview';
+                ${a.kind === 'club' ? '<span><i class="fa-solid fa-bullhorn text-brand-red mr-1.5"></i>Official announcement</span>' : `<span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>${a.kind === 'preview' ? 'Kick-off ' + esc(new Date(a.kickOff || a.date).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Brussels' })) : result(a)} · ${a.venue === 'home' ? 'Home' : 'Away'} vs ${esc(a.opponent)}</span>`}</div>`;
+            if (a.kind === 'club') document.getElementById('report-ai-note').remove();   // written by the club, not generated
+            if (a.kind === 'preview' || a.kind === 'club') document.getElementById('report-tag').textContent = a.kind === 'club' ? 'Club news' : 'Match preview';
             document.getElementById('report-summary').textContent = a.summary;
             document.getElementById('report-body').innerHTML = (a.paragraphs || []).map(p => `<p class="mb-4 last:mb-0">${esc(p)}</p>`).join('');
             const gal = (a.gallery || []).slice(a.image ? 1 : 0);   // all photos when the cover shows the crests
@@ -132,7 +133,7 @@ page = head + """
                 document.getElementById('more-news').classList.remove('hidden');
                 document.getElementById('more-news-list').innerHTML = more.map(x => `<a href="news.html?id=${encodeURIComponent(x.matchId)}"
                     class="group block bg-brand-card border border-white/10 hover:border-brand-red/60 rounded-2xl p-5 transition">
-                    <span class="text-xs text-gray-400">${esc(timeAgo(x.createdAt || x.date))} · ${x.score ? result(x) + ' ' + x.score.club + '-' + x.score.opponent : 'Match preview'}</span>
+                    <span class="text-xs text-gray-400">${esc(timeAgo(x.createdAt || x.date))} · ${x.score ? result(x) + ' ' + x.score.club + '-' + x.score.opponent : x.kind === 'club' ? 'Club news' : 'Match preview'}</span>
                     <span class="block text-white group-hover:text-brand-red font-black text-lg leading-snug mt-1 transition-colors">${esc(x.title)}</span></a>`).join('');
             }
             document.getElementById('share-btn').addEventListener('click', async () => {
