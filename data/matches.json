@@ -219,7 +219,7 @@
     {
       "id": "7614508",
       "start": "2026-12-18T20:30:00+01:00",
-      "state": "planned",
+      "state": "finished",
       "series": "2 Prov. Antwerpen",
       "home": {
         "id": "369334",
@@ -233,11 +233,11 @@
         "clubId": "9887",
         "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg"
       },
-      "homeGoals": null,
-      "awayGoals": null,
-      "status": "planned",
+      "homeGoals": 4,
+      "awayGoals": 4,
+      "status": "finished",
       "isHome": true,
-      "result": null
+      "result": "D"
     },
     {
       "id": "7614567",
@@ -568,13 +568,13 @@
       "position": 4,
       "clubId": "9887",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg",
-      "points": 20,
-      "matchesPlayed": 8,
+      "points": 21,
+      "matchesPlayed": 9,
       "matchesWon": 6,
       "matchesLost": 0,
-      "matchesDrawn": 2,
-      "goalsFor": 34,
-      "goalsAgainst": 18,
+      "matchesDrawn": 3,
+      "goalsFor": 38,
+      "goalsAgainst": 22,
       "goalDifference": 16
     },
     {
@@ -583,13 +583,13 @@
       "position": 5,
       "clubId": "10000",
       "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg",
-      "points": 18,
-      "matchesPlayed": 9,
+      "points": 19,
+      "matchesPlayed": 10,
       "matchesWon": 6,
       "matchesLost": 3,
-      "matchesDrawn": 0,
-      "goalsFor": 42,
-      "goalsAgainst": 53,
+      "matchesDrawn": 1,
+      "goalsFor": 46,
+      "goalsAgainst": 57,
       "goalDifference": -11
     },
     {
@@ -699,6 +699,25 @@
     }
   ],
   "leagueResults": [
+    {
+      "id": "7614508",
+      "start": "2026-12-18T20:30:00+01:00",
+      "state": "finished",
+      "home": {
+        "id": "369334",
+        "name": "FC VEZHDANISHT RUMST",
+        "clubId": "10000",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27775.jpg"
+      },
+      "away": {
+        "id": "373484",
+        "name": "FT FIT2PLAY HERENTALS",
+        "clubId": "9887",
+        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg"
+      },
+      "homeGoals": 4,
+      "awayGoals": 4
+    },
     {
       "id": "7614551",
       "start": "2026-12-14T20:30:00+01:00",
@@ -907,28 +926,9 @@
       },
       "homeGoals": 3,
       "awayGoals": 6
-    },
-    {
-      "id": "7614552",
-      "start": "2026-11-24T22:00:00+01:00",
-      "state": "finished",
-      "home": {
-        "id": "373694",
-        "name": "FC Los Incas Antwerpen",
-        "clubId": "9722",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/no_logo.jpg"
-      },
-      "away": {
-        "id": "372363",
-        "name": "MERIDIAN ANTWERPEN",
-        "clubId": "10003",
-        "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg"
-      },
-      "homeGoals": 3,
-      "awayGoals": 8
     }
   ],
   "leagueCalendarUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_130260/kalender",
   "source": "https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden",
-  "updatedAt": "2026-12-15T15:08:15+00:00"
+  "updatedAt": "2026-12-19T14:49:59+00:00"
 }
