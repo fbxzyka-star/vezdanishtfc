@@ -234,15 +234,24 @@ for a in articles:
             </section>"""
     note = "" if kind(a) == "club" else \
         '\n                <p class="mt-6 text-xs text-gray-500 italic">This report was written automatically from official match data and published by FC Vezhdanisht Rumst.</p>'
-    body = "".join(f'\n                    <p class="mb-4 last:mb-0">{esc(p)}</p>' for p in a.get("paragraphs", []))
+    # a line starting with "— " names who is speaking (club news statements)
+    body = "".join(f'\n                    <p class="mt-8 mb-2 text-white font-bold">{esc(p)}</p>' if p.startswith("— ")
+                   else f'\n                    <p class="mb-4 last:mb-0">{esc(p)}</p>' for p in a.get("paragraphs", []))
+    # club news: the whole photo, nothing cut off and no text on top of it
+    if kind(a) == "club" and a.get("image"):
+        cover = f'''<div class="rounded-2xl overflow-hidden border border-white/10 bg-brand-card">
+                <img src="{esc(a['image'])}" alt="{esc(cover_cap)}" class="block w-full h-auto">
+            </div>'''
+    else:
+        cover = f'''<div class="relative h-64 sm:h-[26rem] rounded-2xl overflow-hidden border border-white/10 bg-brand-card">
+                {visual(a)}
+            </div>'''
     main = f"""    <main id="report" class="bg-brand-black min-h-[60vh]">
         <article class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
             <a href="news/" class="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm font-bold uppercase tracking-wider mb-6">
                 <i class="fa-solid fa-arrow-left"></i> All news
             </a>
-            <div class="relative h-64 sm:h-[26rem] rounded-2xl overflow-hidden border border-white/10 bg-brand-card">
-                {visual(a)}
-            </div>{f'''
+            {cover}{f'''
             <p class="text-gray-400 text-xs sm:text-sm italic mt-2">{esc(cover_cap)}</p>''' if cover_cap else ''}
             <div class="mt-6">
                 <span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">{tag_text(a)}</span>

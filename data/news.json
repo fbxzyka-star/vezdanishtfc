@@ -1,6 +1,31 @@
 {
   "articles": [
     {
+      "kind": "club",
+      "matchId": "club-20261219-fabrice-ngyay",
+      "date": "2026-12-19T18:35:00+01:00",
+      "createdAt": "2026-12-19T17:35:00+00:00",
+      "title": "Official Announcement: FC Vezhdanisht extends the contract with Head Coach Fabrice Ngyay",
+      "summary": "FC Vezhdanisht is happy to announce that Head Coach Fabrice Ngyay has signed a new contract with the club until 2029, after an amazing run of 6 wins and 1 draw in 7 matches.",
+      "paragraphs": [
+        "Following the agreement reached by Head Coach Fabrice Ngyay and Sport Director Fabian Zyka, you can see their statements below:",
+        "— Fabrice Ngyay, Head Coach, FC Vezhdanisht:",
+        "“I am very happy and proud to stay with FC Vezhdanisht. From my first day here, the players worked hard and showed great team spirit. That is why we are seven games unbeaten in our first year in the league of 2 Prov. in RBFA. I want to thank President Aurel Zyka for trusting and supporting me. With new players coming in to make the team even stronger, we will keep working hard every week and push to reach the top levels of futsal. Our goal for this season is to be in the top 3 in the league and get promoted to the next division.”",
+        "— Fabian Zyka, Sport Director, FC Vezhdanisht:",
+        "“After the bad start of the season with 3 losses in a row, we decided to trust the team to Fabrice, and what he has done since he arrived at our club speaks for itself. In our first year in 2e Provinciale, we are already competing at a high level. Keeping him here is a big step toward our dream of reaching the highest categories of futsal in the next few years. We are also already talking with new sponsors who can help take the club to the next level. Our president, Aurel Zyka, is willing to invest in the team, so we will bring in new players to help us reach all our goals this season.”",
+        "FC Vezhdanisht Rumst plays its next game on 15 January (20:30) against ZVK Leest B, looking to keep the unbeaten run going."
+      ],
+      "image": "assets/news/club-20261219-fabrice-ngyay/1.webp",
+      "gallery": [
+        {
+          "src": "assets/news/club-20261219-fabrice-ngyay/1.webp",
+          "caption": "Contract signing at FC Vezhdanisht"
+        }
+      ],
+      "model": "manual",
+      "slug": "fc-vezhdanisht-extends-contract-head-coach-fabrice-ngyay"
+    },
+    {
       "matchId": "7614540",
       "date": "2026-12-11T21:00:00+01:00",
       "title": "FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen",
