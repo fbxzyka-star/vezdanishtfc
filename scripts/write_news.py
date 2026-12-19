@@ -79,6 +79,21 @@ def goals_diff(before, now):
     return out
 
 
+def runs(played):
+    """Streaks ending with the last game in `played` (oldest -> newest), counted here
+    so the model never has to count them itself."""
+    def count(ok):
+        n = 0
+        for m in reversed(played):
+            if not ok(m.get("result")):
+                break
+            n += 1
+        return n
+    return {"winsInARow": count(lambda r: r == "W"),
+            "gamesUnbeaten": count(lambda r: r in ("W", "D")),
+            "lossesInARow": count(lambda r: r == "L")}
+
+
 def facts_for(match, data, scorers_now, match_scorers):
     our_id = data["club"]["teamId"]
     ours = match["homeGoals"] if match["isHome"] else match["awayGoals"]
@@ -107,6 +122,8 @@ def facts_for(match, data, scorers_now, match_scorers):
         },
         "leader": table and {"name": nice(table[0]["name"]), "points": table[0]["points"]},
         "lastFiveResults": form,                    # oldest -> newest, W/D/L
+        "streaksIncludingThisMatch": runs(played),
+        "streaksBeforeThisMatch": runs(played[:-1]),
         "nextMatch": nxt and {
             "date": nxt["start"][:10],
             "opponent": nice((nxt["away"] if nxt["isHome"] else nxt["home"])["name"]),
@@ -194,6 +211,8 @@ Rules:
 - Warm and positive about the club, respectful to the opponent. After a loss: honest but encouraging.
 - 2 to 3 short paragraphs, about 120 to 180 words in total. Plain text, no markdown, no emojis, no hashtags.
 - Mention the league position and the next match if they are given.
+- Streaks (wins in a row, games unbeaten): use ONLY the numbers in "streaksIncludingThisMatch" and
+  "streaksBeforeThisMatch". Never count them yourself from "lastFiveResults". A streak of 0 or 1 is no streak.
 
 Facts (JSON):
 {facts}
