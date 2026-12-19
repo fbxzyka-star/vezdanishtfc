@@ -6,7 +6,7 @@
     },
     {
       "name": "Bruce Gnana Saoro Haba",
-      "goals": 8
+      "goals": 10
     },
     {
       "name": "Umar Bah",
@@ -15,6 +15,10 @@
     {
       "name": "Keenan Wilssens",
       "goals": 4
+    },
+    {
+      "name": "Mohamed Marcelin Saoro Haba",
+      "goals": 3
     },
     {
       "name": "Omar Zyka",
@@ -29,18 +33,18 @@
       "goals": 2
     },
     {
-      "name": "Mohamed Marcelin Saoro Haba",
-      "goals": 2
-    },
-    {
       "name": "Adam Boufker",
       "goals": 1
     },
     {
       "name": "Aurel Zyka",
       "goals": 1
+    },
+    {
+      "name": "Gilbert Misiedjan",
+      "goals": 1
     }
   ],
-  "totalGoals": 42,
-  "updatedAt": "2026-12-12T10:17:55+00:00"
+  "totalGoals": 46,
+  "updatedAt": "2026-12-19T08:01:16+00:00"
 }
