@@ -1061,7 +1061,7 @@
             const them = crest(a.opponentLogo, 'ring-4 ring-white/20');
             const score = !a.score ? 'VS' : home ? `${a.score.club}-${a.score.opponent}` : `${a.score.opponent}-${a.score.club}`;
             return `<div class="absolute inset-0 news-stripes"></div>
-                <div class="absolute inset-0 flex justify-center gap-4 sm:gap-8 ${big ? 'items-start pt-10 sm:items-center sm:pt-0 sm:pb-28' : 'items-center pt-12'}">
+                <div data-nosnippet class="absolute inset-0 flex justify-center gap-4 sm:gap-8 ${big ? 'items-start pt-10 sm:items-center sm:pt-0 sm:pb-28' : 'items-center pt-12'}">
                     ${home ? us : them}
                     <span class="font-teko font-black text-white leading-none ${big ? 'text-6xl sm:text-8xl' : 'text-4xl'} drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">${score}</span>
                     ${home ? them : us}

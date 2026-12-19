@@ -127,8 +127,9 @@ def visual(a, big=True):
     us, them = crest("assets/logo.png", "ring-4 ring-brand-red"), crest(a.get("opponentLogo"), "ring-4 ring-white/20")
     left, right = (us, them) if a.get("venue") == "home" else (them, us)
     text = "text-6xl sm:text-8xl" if big else "text-3xl"
+    # data-nosnippet: Google should not use the score as a title or snippet
     return f"""<div class="absolute inset-0 news-stripes"></div>
-                <div class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8">{left}
+                <div data-nosnippet class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8">{left}
                 <span class="font-teko font-black text-white leading-none {text} drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">{score_text(a)}</span>{right}</div>"""
 
 
