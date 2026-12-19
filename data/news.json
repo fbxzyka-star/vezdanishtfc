@@ -19,7 +19,8 @@
       "result": "win",
       "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg",
       "createdAt": "2026-12-12T11:26:44+00:00",
-      "model": "gemini-4-hydrogen"
+      "model": "gemini-4-hydrogen",
+      "slug": "fc-vezhdanisht-rumst-claim-6-4-away-win-at-meridian-antwerpen"
     },
     {
       "matchId": "7614562",
@@ -40,7 +41,8 @@
       "result": "win",
       "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg",
       "createdAt": "2026-12-05T12:32:28+00:00",
-      "model": "gemini-4-hydrogen"
+      "model": "gemini-4-hydrogen",
+      "slug": "fc-vezhdanisht-rumst-beat-ft-fusion-united-antwerp-6-2-at-home"
     },
     {
       "kind": "preview",
@@ -57,7 +59,8 @@
       "kickOff": "2026-12-04T20:30:00+01:00",
       "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg",
       "createdAt": "2026-11-30T20:08:21+00:00",
-      "model": "gemini-3.5-flash-lite"
+      "model": "gemini-3.5-flash-lite",
+      "slug": "fc-vezhdanisht-rumst-ready-for-ft-fusion-united-antwerp"
     },
     {
       "matchId": "7614555",
@@ -98,7 +101,8 @@
           "width": 1170,
           "height": 1487
         }
-      ]
+      ],
+      "slug": "fc-vezhdanisht-rumst-secure-5-3-win-at-futsal-atlas-lions-hoboken-b"
     }
   ],
   "skipped": [

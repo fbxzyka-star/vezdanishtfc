@@ -371,6 +371,7 @@
             const id = new URLSearchParams(location.search).get('id');
             const a = list.find(x => String(x.matchId) === id) || list[0];
             if (!a) { document.getElementById('report-title').textContent = 'Report not found'; return; }
+            if (a.slug) { location.replace('news/' + a.slug + '/'); return; }   // old links: go to the article's own page
             document.title = `${a.title} | FC Vezhdanisht Rumst`;
             document.getElementById('report-visual').innerHTML = visual(a);
             const cap = a.image && a.gallery && a.gallery[0] && a.gallery[0].caption;

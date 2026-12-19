@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Icons (Google search uses a square favicon that is a multiple of 48px) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#0b0b0b">
+    <!-- Link previews (WhatsApp, Facebook, etc.) -->
+    <meta property="og:site_name" content="FC Vezhdanisht Rumst">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#D61A21',
+                            darkred: '#960F14',
+                            black: '#0D0D0E',
+                            charcoal: '#171719',
+                            card: '#1D1D21',
+                            lightcard: '#27272C',
+                            accent: '#FF2E36',
+                        }
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        teko: ['Teko', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0c0c0e;
+            color: #f3f4f6;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Diagonal Stripe Background Accents */
+        .badge-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #0d0d0e,
+                #0d0d0e 18px,
+                #d61a21 18px,
+                #d61a21 36px
+            );
+        }
+
+        .stripe-divider {
+            height: 5px;
+            background: linear-gradient(90deg, #D61A21, #FF454D, #0D0D0E);
+        }
+
+        /* Glow effects */
+        .red-glow {
+            box-shadow: 0 0 25px rgba(214, 26, 33, 0.45);
+        }
+        .red-glow-sm {
+            box-shadow: 0 0 12px rgba(214, 26, 33, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d61a21;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2e36;
+        }
+        .no-scrollbar { scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .roster-stripes { background: repeating-linear-gradient(135deg, #0b0b0b 0 70px, #b3141b 70px 140px); }
+        /* Hero background */
+        .hero-bg { background: #060606 url('assets/hero-bg.jpg') left center / cover no-repeat; }
+        @media (max-width: 767px) {
+            /* phone: scale the picture proportionally so the whole crest fits, then fade into black */
+            .hero-bg { background-image: url('assets/hero-bg-mobile.jpg'); background-size: 230% auto; background-position: 0 0; }
+            .hero-bg::after { content: ''; position: absolute; left: 0; right: 0; top: calc(230vw * 0.558 - 140px); height: 140px;
+                              background: linear-gradient(to bottom, rgba(6,6,6,0), #060606); }
+        }
+        /* match-card visual for news without a photo: club stripes */
+        /* news cards: whole card opens the report; photo zooms in a little on hover / tap */
+        .news-zoom { transition: transform .7s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+        .news-card:hover .news-zoom, .news-card:focus-within .news-zoom, .news-card:active .news-zoom { transform: scale(1.06); }
+        @media (prefers-reduced-motion: reduce) { .news-zoom { transition: none; } .news-card:hover .news-zoom { transform: none; } }
+        .news-stripes {
+            background:
+                radial-gradient(ellipse at 50% 40%, rgba(225, 29, 46, .35), transparent 65%),
+                repeating-linear-gradient(-45deg, #1b0b0d 0 28px, #2a0d11 28px 56px, #0d0d0f 56px 84px);
+        }
+    </style>
+    <title>FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen | FC Vezhdanisht Rumst</title>
+    <meta name="description" content="Maurice Kone scored three goals as FC Vezhdanisht Rumst beat Meridian Antwerpen 6-4 away to record five wins in a row.">
+    <link rel="canonical" href="https://vezhdanishtfc.com/news/fc-vezhdanisht-rumst-claim-6-4-away-win-at-meridian-antwerpen/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen | FC Vezhdanisht Rumst">
+    <meta property="og:description" content="Maurice Kone scored three goals as FC Vezhdanisht Rumst beat Meridian Antwerpen 6-4 away to record five wins in a row.">
+    <meta property="og:url" content="https://vezhdanishtfc.com/news/fc-vezhdanisht-rumst-claim-6-4-away-win-at-meridian-antwerpen/">
+    <meta property="og:image" content="https://vezhdanishtfc.com/assets/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-12T11:26:44+00:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen", "description": "Maurice Kone scored three goals as FC Vezhdanisht Rumst beat Meridian Antwerpen 6-4 away to record five wins in a row.", "image": ["https://vezhdanishtfc.com/assets/logo.png"], "datePublished": "2026-12-12T11:26:44+00:00", "dateModified": "2026-12-12T11:26:44+00:00", "author": {"@type": "Organization", "name": "FC Vezhdanisht Rumst", "url": "https://vezhdanishtfc.com/"}, "publisher": {"@type": "SportsOrganization", "name": "FC Vezhdanisht Rumst", "url": "https://vezhdanishtfc.com/", "logo": {"@type": "ImageObject", "url": "https://vezhdanishtfc.com/assets/logo.png"}}, "mainEntityOfPage": "https://vezhdanishtfc.com/news/fc-vezhdanisht-rumst-claim-6-4-away-win-at-meridian-antwerpen/"}</script>
+</head>
+<body class="selection:bg-brand-red selection:text-white overflow-x-hidden bg-brand-black">
+    <!-- MAIN NAVBAR (DESKTOP OPTIMIZED) -->
+    <header class="sticky top-0 z-40 bg-brand-black/95 backdrop-blur-md border-b border-brand-red/30 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- LOGO / BRANDING -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
+                <!-- Club crest -->
+                <img src="assets/logo.png" alt="FC Vezhdanisht crest" width="56" height="56" class="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full shadow-md group-hover:scale-105 transition-transform duration-300">
+                <div>
+                    <span class="block text-xl sm:text-2xl font-black tracking-wider leading-none text-white font-teko uppercase whitespace-nowrap">
+                        FC <span class="text-brand-red">VEZHDANISHT</span>
+                    </span>
+                    <span class="hidden sm:block text-[10px] tracking-widest text-gray-400 font-semibold uppercase">Official Club Portal</span>
+                </div>
+            </a>
+
+            <!-- NAVIGATION ITEMS -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-bold uppercase tracking-wider text-gray-300">
+                <a href="index.html#hero" class="text-white hover:text-brand-accent transition border-b-2 border-brand-red pb-1">Home</a>
+                <a href="index.html#matches" class="hover:text-brand-accent transition pb-1">Matches</a>
+                <a href="index.html#schedule" class="hover:text-brand-accent transition pb-1">Fixtures</a>
+                <a href="index.html#standings" class="hover:text-brand-accent transition pb-1">Standings</a>
+                <a href="index.html#news" class="news-link hover:text-brand-accent transition pb-1">News</a>
+                <a href="index.html#our-team" class="hover:text-brand-accent transition pb-1">Our Team</a>
+                <a href="index.html#shop" class="hover:text-brand-accent transition pb-1">Shop</a>
+            </nav>
+
+            <!-- CALL TO ACTION -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="index.html#schedule" class="hidden sm:inline-flex relative group overflow-hidden bg-brand-red hover:bg-red-600 text-white font-black text-xs uppercase px-5 py-2.5 rounded-lg tracking-wider transition-all red-glow-sm">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar"></i> Fixtures
+                    </span>
+                </a>
+                <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()"
+                        class="w-10 h-10 rounded-lg bg-brand-card hover:bg-brand-lightcard border border-white/10 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Dropdown menu (all screen sizes) -->
+        <nav id="mobile-menu" class="hidden border-t border-white/10 bg-brand-black/95 px-4 sm:px-6 pb-4">
+            <div class="max-w-7xl mx-auto flex flex-col text-sm font-bold uppercase tracking-wider text-gray-300">
+                <a href="index.html#hero" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Home</a>
+                <a href="index.html#matches" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Matches</a>
+                <a href="index.html#schedule" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Fixtures</a>
+                <a href="index.html#standings" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Standings</a>
+                <a href="index.html#news" class="news-link py-3 border-b border-white/5" onclick="toggleMenu(false)">News</a>
+                <a href="index.html#shop" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Shop</a>
+                <a href="index.html#scorers" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Top Scorers</a>
+                <a href="index.html#our-team" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Our Team</a>
+                <a href="index.html#history" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">History</a>
+                <a href="index.html#stadium" class="py-3 border-b border-white/5" onclick="toggleMenu(false)">Stadium</a>
+                <a href="index.html#contact" class="py-3" onclick="toggleMenu(false)">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="report" class="bg-brand-black min-h-[60vh]">
+        <article class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <a href="news/" class="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm font-bold uppercase tracking-wider mb-6">
+                <i class="fa-solid fa-arrow-left"></i> All news
+            </a>
+            <div class="relative h-64 sm:h-[26rem] rounded-2xl overflow-hidden border border-white/10 bg-brand-card">
+                <div class="absolute inset-0 news-stripes"></div>
+                <div class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8"><span class="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-white/20"><img src="https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27776.jpg" alt="" class="w-full h-full object-contain rounded-full"></span>
+                <span class="font-teko font-black text-white leading-none text-6xl sm:text-8xl drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">4-6</span><span class="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-brand-red"><img src="assets/logo.png" alt="" class="w-full h-full object-contain rounded-full"></span></div>
+            </div>
+            <div class="mt-6">
+                <span class="inline-block bg-brand-red text-white text-[11px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded">Match report</span>
+                <h1 class="text-white font-black text-3xl sm:text-5xl leading-tight mt-3 mb-3">FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen</h1>
+                <div class="mb-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-gray-400 text-sm">
+                    <span><i class="fa-regular fa-calendar text-brand-red mr-1.5"></i><time datetime="2026-12-12T11:26:44+00:00">12 December 2026</time></span>
+                    <span><i class="fa-solid fa-futbol text-brand-red mr-1.5"></i>Win · Away vs Meridian Antwerpen</span>
+                </div>
+                <p class="text-white text-lg sm:text-xl font-semibold leading-relaxed mb-6 pb-6 border-b border-white/10">Maurice Kone scored three goals as FC Vezhdanisht Rumst beat Meridian Antwerpen 6-4 away to record five wins in a row.</p>
+                <div class="text-gray-200 text-base sm:text-lg leading-relaxed">
+                    <p class="mb-4 last:mb-0">Against Meridian Antwerpen on 11 December 2026, FC Vezhdanisht Rumst earned a lively 6-4 away victory in Futsal, 2 Prov. Antwerpen (Voetbal Vlaanderen). Our side continued their strong run of form away from home to record a fifth consecutive victory.</p>
+                    <p class="mb-4 last:mb-0">Maurice Kone led the way with three goals, taking his tally to 14 for the campaign. Keenan Wilssens added two goals to reach four for the season, while Adam Boufker scored once to register his first goal of the campaign.</p>
+                    <p class="mb-4 last:mb-0">This win keeps FC Vezhdanisht Rumst in fourth place in the 12-team league with 18 points from nine matches, with six wins and three losses, behind leaders S.v.c. Futsal Elite Kiel Antwerpen B on 26 points. Next up is a home match against FT Fit2play Herentals on 18 December 2026.</p>
+                </div>
+                <p class="mt-6 text-xs text-gray-500 italic">This report was written automatically from official match data and published by FC Vezhdanisht Rumst.</p>
+            </div>
+            <div class="mt-10 flex flex-wrap gap-3">
+                <a href="news/" class="inline-flex items-center gap-2 bg-brand-red hover:bg-red-600 text-white font-bold uppercase text-sm tracking-wider px-6 py-3 rounded-xl transition">
+                    <i class="fa-solid fa-arrow-left"></i> All news
+                </a>
+                <button type="button" id="share-btn" class="inline-flex items-center gap-2 bg-brand-card hover:bg-brand-lightcard border border-white/10 text-white font-bold uppercase text-sm tracking-wider px-6 py-3 rounded-xl transition">
+                    <i class="fa-solid fa-share-nodes"></i> Share
+                </button>
+            </div>
+            <section class="mt-14 pt-8 border-t border-white/10">
+                <h2 class="text-white font-teko text-4xl font-black uppercase tracking-wide mb-4">More news</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="news/fc-vezhdanisht-rumst-beat-ft-fusion-united-antwerp-6-2-at-home/" class="news-card group block bg-brand-card border border-white/10 hover:border-brand-red/60 rounded-2xl overflow-hidden transition">
+                    <div class="relative aspect-[16/9] overflow-hidden"><div class="news-zoom absolute inset-0"><div class="absolute inset-0 news-stripes"></div>
+                <div class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8"><span class="w-12 h-12 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-brand-red"><img src="assets/logo.png" alt="" class="w-full h-full object-contain rounded-full"></span>
+                <span class="font-teko font-black text-white leading-none text-3xl drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">6-2</span><span class="w-12 h-12 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-white/20"><img src="https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg" alt="" class="w-full h-full object-contain rounded-full"></span></div></div></div>
+                    <div class="p-5">
+                        <span class="inline-block bg-brand-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded">Match report</span>
+                        <span class="block text-white group-hover:text-brand-red font-black text-lg leading-snug mt-2 transition-colors">FC Vezhdanisht Rumst beat FT Fusion United Antwerp 6-2 at home</span>
+                        <span class="block text-gray-400 text-xs mt-2">5 December 2026 · Win · Home vs FT Fusion United Antwerp</span>
+                    </div></a><a href="news/fc-vezhdanisht-rumst-ready-for-ft-fusion-united-antwerp/" class="news-card group block bg-brand-card border border-white/10 hover:border-brand-red/60 rounded-2xl overflow-hidden transition">
+                    <div class="relative aspect-[16/9] overflow-hidden"><div class="news-zoom absolute inset-0"><div class="absolute inset-0 news-stripes"></div>
+                <div class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8"><span class="w-12 h-12 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-brand-red"><img src="assets/logo.png" alt="" class="w-full h-full object-contain rounded-full"></span>
+                <span class="font-teko font-black text-white leading-none text-3xl drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">VS</span><span class="w-12 h-12 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-white/20"><img src="https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27649.jpg" alt="" class="w-full h-full object-contain rounded-full"></span></div></div></div>
+                    <div class="p-5">
+                        <span class="inline-block bg-brand-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded">Match preview</span>
+                        <span class="block text-white group-hover:text-brand-red font-black text-lg leading-snug mt-2 transition-colors">FC Vezhdanisht Rumst Ready for FT Fusion United Antwerp</span>
+                        <span class="block text-gray-400 text-xs mt-2">30 November 2026 · Kick-off Friday 4 December, 20:30 · Home vs FT Fusion United Antwerp</span>
+                    </div></a><a href="news/fc-vezhdanisht-rumst-secure-5-3-win-at-futsal-atlas-lions-hoboken-b/" class="news-card group block bg-brand-card border border-white/10 hover:border-brand-red/60 rounded-2xl overflow-hidden transition">
+                    <div class="relative aspect-[16/9] overflow-hidden"><div class="news-zoom absolute inset-0"><div class="absolute inset-0 news-stripes"></div>
+                <div class="absolute inset-0 flex items-center justify-center gap-4 sm:gap-8"><span class="w-12 h-12 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-white/20"><img src="https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27675.jpg" alt="" class="w-full h-full object-contain rounded-full"></span>
+                <span class="font-teko font-black text-white leading-none text-3xl drop-shadow-[0_4px_12px_rgba(0,0,0,.8)]">3-5</span><span class="w-12 h-12 rounded-full bg-white/95 p-1.5 shadow-2xl overflow-hidden flex items-center justify-center ring-4 ring-brand-red"><img src="assets/logo.png" alt="" class="w-full h-full object-contain rounded-full"></span></div></div></div>
+                    <div class="p-5">
+                        <span class="inline-block bg-brand-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded">Match report</span>
+                        <span class="block text-white group-hover:text-brand-red font-black text-lg leading-snug mt-2 transition-colors">FC Vezhdanisht Rumst Secure 5-3 Win at Futsal Atlas Lions Hoboken B</span>
+                        <span class="block text-gray-400 text-xs mt-2">30 November 2026 · Win · Away vs Futsal Atlas Lions Hoboken B</span>
+                    </div></a>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="bg-brand-charcoal border-t border-brand-red/20 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-12 gap-x-4 gap-y-8 lg:gap-8 mb-12">
+                <!-- Club Col -->
+                <div class="col-span-12 lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="assets/logo.png" alt="FC Vezhdanisht crest" width="40" height="40" class="w-10 h-10 rounded-full" loading="lazy">
+                        <span class="text-2xl font-black font-teko uppercase text-white tracking-wide">
+                            FC VEZHDANISHT RUMST
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                        The official website of futsal club FC Vezhdanisht Rumst. Results, fixtures and standings, updated automatically from Voetbal Vlaanderen.
+                    </p>
+                    <div class="flex items-center gap-3 text-sm">
+                        <a href="https://www.facebook.com/profile.php?id=100092673152288" class="w-8 h-8 rounded-lg bg-brand-card hover:bg-brand-red flex items-center justify-center text-gray-300 hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/fc.vezhdanisht?rpxt=aDZ4bG1kanRucDJq" class="w-8 h-8 rounded-lg bg-brand-card hover:bg-brand-red flex items-center justify-center text-gray-300 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+            
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-span-6 lg:col-span-2">
+                    <h5 class="text-white text-xs font-black uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">CLUB</h5>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="index.html#shop" class="hover:text-white transition">Shop</a></li>
+                        <li><a href="index.html#scorers" class="hover:text-white transition">Top Scorers</a></li>
+                        <li><a href="index.html#our-team" class="hover:text-white transition">Our Team</a></li>
+                        <li><a href="index.html#history" class="hover:text-white transition">History</a></li>
+                        <li><a href="index.html#stadium" class="hover:text-white transition">Stadium</a></li>
+                        <li><a href="https://www.rbfa.be/nl/club/10000/info" target="_blank" rel="noopener" class="hover:text-white transition">RBFA</a></li>
+                        <li><a href="https://www.voetbalvlaanderen.be/club/10000/komende-wedstrijden" target="_blank" rel="noopener" class="hover:text-white transition">Voetbal Vlaanderen</a></li>
+                    </ul>
+                </div>
+
+                <!-- Matchday -->
+                <div class="col-span-6 lg:col-span-2">
+                    <h5 class="text-white text-xs font-black uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">MATCHES</h5>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="index.html#matches" class="hover:text-white transition">Results</a></li>
+                        <li><a href="index.html#standings" class="hover:text-white transition">Standings</a></li>
+                        <li><a href="index.html#schedule" class="hover:text-white transition">Season Fixtures</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-span-12 lg:col-span-4">
+                    <h5 class="text-white text-xs font-black uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">NEXT MATCH</h5>
+                    <p id="footer-next" class="text-gray-400 text-xs mb-3">—</p>
+                    <p class="text-gray-500 text-[11px]">Sporthal Uitgedekt Schoor, Europalaan 3, 2840 Rumst</p>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div id="contact" class="scroll-mt-24 mb-10 rounded-2xl border border-brand-red/30 bg-brand-card p-6 sm:p-8">
+                <h5 class="text-white text-xl font-black font-teko uppercase tracking-wide mb-4">CONTACT US</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="mailto:contact@vezhdanishtfc.com" class="flex items-center gap-3 rounded-xl bg-brand-black/60 border border-white/10 hover:border-brand-red p-4 transition min-w-0">
+                        <span class="w-10 h-10 rounded-lg bg-brand-red/15 text-brand-red flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="min-w-0">
+                            <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-bold">Email</span>
+                            <span class="block text-[13px] sm:text-sm text-white font-semibold">contact@<wbr>vezhdanishtfc.com</span>
+                        </span>
+                    </a>
+                    <a href="tel:+32493877223" class="flex items-center gap-3 rounded-xl bg-brand-black/60 border border-white/10 hover:border-brand-red p-4 transition">
+                        <span class="w-10 h-10 rounded-lg bg-brand-red/15 text-brand-red flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></span>
+                        <span>
+                            <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-bold">Phone</span>
+                            <span class="block text-sm text-white font-semibold">0493 87 72 23</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <div>
+                    © 2026 FC Vezhdanisht Rumst. All rights reserved.
+                </div>
+                <div class="text-[10px] text-gray-500">Match data: Voetbal Vlaanderen</div>
+            </div>
+            <!-- Legal notice -->
+            <p class="mt-4 text-[10px] leading-relaxed text-gray-600 text-center md:text-left max-w-3xl">
+                Club names and logos belong to their respective owners and are displayed solely for match scheduling and informational purposes.
+                Match data, results and standings are sourced from Voetbal Vlaanderen (RBFA). FC Vezhdanisht Rumst is not affiliated with or endorsed by the RBFA, Voetbal Vlaanderen or the clubs shown.
+                The content of this website, including the shop, is published under the responsibility of FC Vezhdanisht Rumst.
+                Website built and technically maintained by <a href="https://nexasporte.com/" target="_blank" rel="noopener" class="underline hover:text-gray-400">Nexasporte</a> on behalf of the club.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu(open) {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('menu-btn');
+            const show = open ?? menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !show);
+            btn.setAttribute('aria-expanded', show);
+            btn.innerHTML = show ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        }
+        const share = document.getElementById('share-btn');
+        if (share) share.addEventListener('click', async () => {
+            try {
+                if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+                else { await navigator.clipboard.writeText(location.href); share.innerHTML = '<i class="fa-solid fa-check"></i> Link copied'; }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
