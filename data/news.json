@@ -1,28 +1,6 @@
 {
   "articles": [
     {
-      "matchId": "7614508",
-      "date": "2026-12-18T20:30:00+01:00",
-      "title": "FC Vezhdanisht Rumst play out 4-4 draw with FT Fit2play Herentals",
-      "summary": "FC Vezhdanisht Rumst extended their unbeaten run to seven matches after a 4-4 home draw against FT Fit2play Herentals on December 18.",
-      "paragraphs": [
-        "FC Vezhdanisht Rumst played out a 4-4 home draw against FT Fit2play Herentals in Futsal, 2 Prov. Antwerpen (Voetbal Vlaanderen) on December 18, 2026. Following six consecutive victories, this result against a respected opponent extends our unbeaten run to seven matches.",
-        "Bruce Gnana Saoro Haba scored twice for FC Vezhdanisht Rumst to reach ten goals for the campaign, placing him second in the club scoring charts behind Maurice Kone on fourteen. Gilbert Misiedjan added his first goal of the season, while Mohamed Marcelin Saoro Haba also scored to bring his tally to three.",
-        "With ten games played, FC Vezhdanisht Rumst hold fifth place in the twelve-team table on nineteen points from six wins, one draw, and three losses, behind leaders S.v.c. Futsal Elite Kiel Antwerpen B on twenty-six points. Next up is a home match against ZVK Leest B on January 15, 2027."
-      ],
-      "score": {
-        "club": 4,
-        "opponent": 4
-      },
-      "opponent": "FT Fit2play Herentals",
-      "venue": "home",
-      "result": "draw",
-      "opponentLogo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/27761.jpg",
-      "createdAt": "2026-12-19T14:50:10+00:00",
-      "model": "gemini-4-hydrogen",
-      "slug": "fc-vezhdanisht-rumst-play-out-4-4-draw-with-ft-fit2play-herentals"
-    },
-    {
       "matchId": "7614540",
       "date": "2026-12-11T21:00:00+01:00",
       "title": "FC Vezhdanisht Rumst claim 6-4 away win at Meridian Antwerpen",
@@ -128,7 +106,8 @@
     }
   ],
   "skipped": [
-    "7614550"
+    "7614550",
+    "7614508"
   ],
   "scorersBaseline": {
     "Maurice Kone": 14,

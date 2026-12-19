@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vezhdanishtfc.com/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -11,15 +11,9 @@
   </url>
   <url>
     <loc>https://vezhdanishtfc.com/news/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vezhdanishtfc.com/news/fc-vezhdanisht-rumst-play-out-4-4-draw-with-ft-fit2play-herentals/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://vezhdanishtfc.com/news/fc-vezhdanisht-rumst-claim-6-4-away-win-at-meridian-antwerpen/</loc>
