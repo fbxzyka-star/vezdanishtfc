@@ -134,6 +134,7 @@
         .no-scrollbar { scrollbar-width: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .roster-stripes { background: repeating-linear-gradient(135deg, #0b0b0b 0 70px, #b3141b 70px 140px); }
+        .staff-stripes { background: repeating-linear-gradient(135deg, #0b0b0b 0 70px, #14532d 70px 140px); }
         /* Hero background */
         .hero-bg { background: #060606 url('assets/hero-bg.jpg') left center / cover no-repeat; }
         @media (max-width: 767px) {
@@ -535,8 +536,15 @@
     <!-- our team (players from data/roster.json) -->
     <section id="our-team" class="bg-brand-black py-16 border-t border-white/10 scroll-mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <span class="text-brand-red text-xs font-bold tracking-widest uppercase">First Team</span>
-            <h2 class="text-4xl font-black font-teko uppercase text-white tracking-wide mb-6">OUR TEAM</h2>
+            <span id="roster-eyebrow" class="text-brand-red text-xs font-bold tracking-widest uppercase">First Team</span>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
+                <h2 class="text-4xl font-black font-teko uppercase text-white tracking-wide">OUR TEAM</h2>
+                <!-- Players / Staff switch (staff from data/staff.json) -->
+                <div class="inline-flex rounded-xl bg-brand-card border border-white/10 p-1" role="tablist" aria-label="Our team">
+                    <button type="button" id="tab-players" role="tab" onclick="rosterShow('players')" class="px-4 py-2 rounded-lg font-bold uppercase text-xs tracking-wider transition">Players</button>
+                    <button type="button" id="tab-staff" role="tab" onclick="rosterShow('staff')" class="px-4 py-2 rounded-lg font-bold uppercase text-xs tracking-wider transition">Staff</button>
+                </div>
+            </div>
 
             <div class="relative">
                 <div id="roster-track" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-2xl no-scrollbar" aria-roledescription="carousel" aria-label="Players">
@@ -1193,47 +1201,75 @@
         function rosterHighlight() {
             const i = rosterCur;
             document.querySelectorAll('#roster-numbers button').forEach((b, j) => {
-                b.classList.toggle('bg-brand-red', j === i);
+                b.classList.toggle(rosterMode === 'staff' ? 'bg-green-800' : 'bg-brand-red', j === i);
                 b.classList.toggle('text-white', j === i);
                 b.classList.toggle('bg-brand-card', j !== i);
                 b.classList.toggle('text-gray-300', j !== i);
             });
         }
-        fetch('data/roster.json', { cache: 'no-cache' })
-            .then(r => r.json())
-            .then(players => {
-                const track = document.getElementById('roster-track');
-                track.innerHTML = players.map((p, i) => {
-                    const parts = String(p.name).trim().split(/\s+/);
-                    const last = parts.pop();
-                    const first = parts.join(' ');
-                    const photo = p.photo
-                        ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" class="h-full w-full object-contain object-bottom" loading="lazy">`
-                        : `<img src="assets/logo.png" alt="" class="w-40 h-40 sm:w-56 sm:h-56 opacity-90 drop-shadow-2xl">`;
-                    return `<article class="w-full shrink-0 snap-center" aria-label="${esc(p.name)}, number ${esc(p.number)}">
-                        <div class="relative grid grid-cols-1 md:grid-cols-2 items-center min-h-[420px] md:min-h-[460px] overflow-hidden bg-gradient-to-br from-[#1a0d0e] via-brand-black to-[#2a0b0d]">
-                            <div class="absolute inset-0 roster-stripes opacity-[0.07]"></div>
-                            <div class="relative flex items-center justify-center h-56 md:h-full pt-8 md:pt-0">${photo}</div>
-                            <div class="relative px-14 sm:px-16 md:px-6 pb-10 md:pb-0 text-center md:text-left">
-                                <div class="flex items-start justify-center md:justify-start gap-4">
-                                    <span class="font-teko font-black text-white leading-[0.8] text-[110px] sm:text-[140px]">${esc(p.number)}</span>
-                                    <div class="pt-3 text-left">
-                                        <span class="block text-brand-red font-bold uppercase tracking-widest text-xs sm:text-sm">${esc(p.position || 'Player')}</span>
-                                        ${first ? `<span class="block text-white/80 font-teko uppercase text-2xl sm:text-3xl leading-none mt-1">${esc(first)}</span>` : ''}
-                                        <span class="block text-white font-teko font-black uppercase text-4xl sm:text-5xl leading-none break-words">${esc(last)}</span>
-                                    </div>
-                                </div>
-                                <div class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
-                                    <span class="w-2 h-2 rounded-full bg-brand-red"></span> FC Vezhdanisht Rumst • ${i + 1} / ${players.length}
+        // Players (data/roster.json, red stripes) or staff (data/staff.json, dark green stripes)
+        const rosterLists = { players: [], staff: [] };
+        let rosterMode = 'players';
+        function rosterRender() {
+            const staff = rosterMode === 'staff';
+            const people = rosterLists[rosterMode];
+            const track = document.getElementById('roster-track');
+            const accent = staff ? 'text-green-500' : 'text-brand-red';
+            const on = staff ? 'bg-green-800' : 'bg-brand-red';
+            track.innerHTML = people.map((p, i) => {
+                const parts = String(p.name).trim().split(/\s+/);
+                const last = parts.pop();
+                const first = parts.join(' ');
+                const photo = p.photo
+                    ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" class="h-full w-full object-contain object-bottom" loading="lazy">`
+                    : `<img src="assets/logo.png" alt="" class="w-40 h-40 sm:w-56 sm:h-56 opacity-90 drop-shadow-2xl">`;
+                const big = staff ? '' : `<span class="font-teko font-black text-white leading-[0.8] text-[110px] sm:text-[140px]">${esc(p.number)}</span>`;
+                return `<article class="w-full shrink-0 snap-center" aria-label="${esc(p.name)}, ${staff ? esc(p.role) : 'number ' + esc(p.number)}">
+                    <div class="relative grid grid-cols-1 md:grid-cols-2 items-center min-h-[420px] md:min-h-[460px] overflow-hidden bg-gradient-to-br ${staff ? 'from-[#0c1a10] via-brand-black to-[#0a2a14]' : 'from-[#1a0d0e] via-brand-black to-[#2a0b0d]'}">
+                        <div class="absolute inset-0 ${staff ? 'staff-stripes opacity-[0.18]' : 'roster-stripes opacity-[0.07]'}"></div>
+                        <div class="relative flex items-center justify-center h-56 md:h-full pt-8 md:pt-0">${photo}</div>
+                        <div class="relative px-14 sm:px-16 md:px-6 pb-10 md:pb-0 text-center md:text-left">
+                            <div class="flex items-start justify-center md:justify-start gap-4">
+                                ${big}
+                                <div class="pt-3 text-left">
+                                    <span class="block ${accent} font-bold uppercase tracking-widest text-xs sm:text-sm">${esc(staff ? p.role : (p.position || 'Player'))}</span>
+                                    ${first ? `<span class="block text-white/80 font-teko uppercase text-2xl sm:text-3xl leading-none mt-1">${esc(first)}</span>` : ''}
+                                    <span class="block text-white font-teko font-black uppercase text-4xl sm:text-5xl leading-none break-words">${esc(last)}</span>
                                 </div>
                             </div>
+                            <div class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                                <span class="w-2 h-2 rounded-full ${staff ? 'bg-green-600' : 'bg-brand-red'}"></span> FC Vezhdanisht Rumst • ${i + 1} / ${people.length}
+                            </div>
                         </div>
-                    </article>`;
-                }).join('');
-                document.getElementById('roster-numbers').innerHTML = players.map((p, i) =>
-                    `<button type="button" onclick="rosterGo(${i})" aria-label="${esc(p.name)}" title="${esc(p.name)}"
-                        class="w-10 h-10 rounded-lg font-teko text-xl font-bold bg-brand-card text-gray-300 hover:bg-brand-red hover:text-white transition">${esc(p.number)}</button>`
-                ).join('');
+                    </div>
+                </article>`;
+            }).join('');
+            document.getElementById('roster-numbers').innerHTML = people.map((p, i) =>
+                `<button type="button" onclick="rosterGo(${i})" aria-label="${esc(p.name)}" title="${esc(p.name)}${staff ? ' – ' + esc(p.role) : ''}"
+                    class="${staff ? 'px-3' : 'w-10'} h-10 rounded-lg font-teko text-xl font-bold bg-brand-card text-gray-300 hover:${on} hover:text-white transition">${esc(staff ? p.short : p.number)}</button>`
+            ).join('');
+            const eb = document.getElementById('roster-eyebrow');
+            eb.textContent = staff ? 'Technical Staff' : 'First Team';
+            eb.className = `${accent} text-xs font-bold tracking-widest uppercase`;
+            ['players', 'staff'].forEach(m => {
+                const b = document.getElementById('tab-' + m), act = m === rosterMode;
+                b.setAttribute('aria-selected', act);
+                b.className = `px-4 py-2 rounded-lg font-bold uppercase text-xs tracking-wider transition ${act ? (m === 'staff' ? 'bg-green-800 text-white' : 'bg-brand-red text-white') : 'text-gray-300 hover:text-white'}`;
+            });
+            rosterCur = 0;
+            track.scrollLeft = 0;
+            rosterHighlight();
+        }
+        function rosterShow(mode) { rosterMode = mode; rosterRender(); }
+        Promise.all([
+            fetch('data/roster.json', { cache: 'no-cache' }).then(r => r.json()),
+            fetch('data/staff.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []),
+        ]).then(([players, staff]) => {
+                rosterLists.players = players;
+                rosterLists.staff = staff;
+                if (!staff.length) document.getElementById('tab-staff').classList.add('hidden');
+                const track = document.getElementById('roster-track');
+                rosterRender();
                 // After a swipe settles, sync the current slide with where the user scrolled to.
                 let settle;
                 track.addEventListener('scroll', () => {
@@ -1241,7 +1277,6 @@
                     settle = setTimeout(() => { rosterCur = rosterIndex(); rosterHighlight(); }, 150);
                 });
                 window.addEventListener('resize', () => { track.scrollLeft = rosterCur * track.clientWidth; });
-                rosterHighlight();
             })
             .catch(err => console.error('Could not load data/roster.json', err));
 
