@@ -144,26 +144,12 @@
     ]
   },
   {
-    "name": "Club Cap",
-    "tag": "Accessories",
-    "price": 12.99,
-    "description": "JAKO trucker cap in red and black with the FC Vezhdanisht crest on the front.",
-    "images": [
-      {
-        "src": "assets/store/cap.jpg",
-        "label": "Cap"
+   
       }
     ]
   },
   {
-    "name": "Club Ball",
-    "tag": "Accessories",
-    "price": 15.99,
-    "description": "White football with red and black striped panels and the FC Vezhdanisht crest.",
-    "images": [
-      {
-        "src": "assets/store/ball.jpg",
-        "label": "Ball"
+    
       }
     ]
   }
