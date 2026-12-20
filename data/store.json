@@ -142,5 +142,37 @@
         "label": "Back"
       }
     ]
+  },
+  {
+    "name": "Winter Jacket Red",
+    "tag": "Club Wear",
+    "price": 99.99,
+    "description": "JAKO padded winter jacket with hood in club red, with the FC Vezhdanisht crest on the chest.",
+    "images": [
+      {
+        "src": "assets/store/winterjacket-red-front.jpg",
+        "label": "Front"
+      },
+      {
+        "src": "assets/store/winterjacket-red-back.jpg",
+        "label": "Back"
+      }
+    ]
+  },
+  {
+    "name": "Winter Jacket Black",
+    "tag": "Club Wear",
+    "price": 99.99,
+    "description": "JAKO padded winter jacket with hood in black, with the FC Vezhdanisht crest on the chest.",
+    "images": [
+      {
+        "src": "assets/store/winterjacket-black-front.jpg",
+        "label": "Front"
+      },
+      {
+        "src": "assets/store/winterjacket-black-back.jpg",
+        "label": "Back"
+      }
+    ]
   }
 ]
